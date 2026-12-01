@@ -7,6 +7,17 @@ import { CERTIFICATES, EDUCATION, SITE_CONFIG, SOCIAL_LINKS } from "@/lib/consta
 
 const strip = (url: string) => url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
 
+type Certificate = (typeof CERTIFICATES)[number];
+
+/* verified (Coursera) certificates, newest first by full date */
+const VERIFIED_CERTS = CERTIFICATES.filter((c) => c.verifyUrl !== "#")
+  .slice()
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+/* non-technical courses are grouped on one line so the resume stays one page */
+const isProfessional = (c: Certificate) => "track" in c && c.track === "professional";
+const SHORT_ISSUER: Record<string, string> = { "University of California, Irvine": "UC Irvine" };
+
 export const RESUME = {
   name: SITE_CONFIG.fullName,
   role: "AI/ML Engineer · Python Developer",
@@ -121,16 +132,20 @@ export const RESUME = {
     details: `${EDUCATION.grade}, ${EDUCATION.semester}. Coursework: linear algebra, algorithms in C++, AI fundamentals.`,
   },
 
-  // newest first, by the full date (the resume itself only shows month and year)
-  certifications: CERTIFICATES.filter((c) => c.verifyUrl !== "#")
-    .slice()
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .map((c) => ({
-      title: c.title,
-      issuer: c.provider === "DeepLearning.AI" ? "DeepLearning.AI and Stanford Online" : c.provider,
-      date: c.date.replace(/ \d+,/, ""),
-      href: c.verifyUrl,
-    })),
+  // AI/ML certificates, newest first (the resume shows month and year only)
+  certifications: VERIFIED_CERTS.filter((c) => !isProfessional(c)).map((c) => ({
+    title: c.title,
+    issuer: c.platform.includes("Stanford Online") ? `${c.provider} and Stanford Online` : c.provider,
+    date: c.date.replace(/ \d+,/, ""),
+    href: c.verifyUrl,
+  })),
+
+  // problem-solving and planning courses share one compact line
+  otherCertifications: VERIFIED_CERTS.filter(isProfessional).map((c) => ({
+    title: c.title,
+    issuer: SHORT_ISSUER[c.provider] ?? c.provider,
+    href: c.verifyUrl,
+  })),
 
   languages: "English (professional), Urdu (native)",
 } as const;

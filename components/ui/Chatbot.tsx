@@ -43,7 +43,7 @@ type Topic =
   | "skills" | "projects" | "experience" | "hire" | "contact"
   | "ai" | "fullstack" | "location" | "pricing" | "resume"
   | "education" | "tools" | "about" | "certifications"
-  | "diabetes" | "uswa" | "gpa" | "loan" | "cnn"
+  | "diabetes" | "uswa" | "gpa" | "loan" | "cnn" | "cropdoc" | "rizvi"
   | "fiverr" | "internship" | "availability"
   | null;
 
@@ -97,7 +97,7 @@ function getBotResponse(
   }
 
   // About / who
-  if (/^(who|about|introduce|yourself|qamar)$/.test(q) || /who\s(is|are)/.test(q) || /tell.+about/.test(q)) {
+  if (/^(who|about|introduce|yourself|qamar)$/.test(q) || /who\s(is|are)/.test(q) || /tell.+about\s+(him|qamar|you|yourself)\b/.test(q)) {
     return {
       text: `**Qamar Abbas** is an ambitious AI/ML student and Python developer based in ${SITE_CONFIG.location} 🇵🇰\n\n• 🎓 Pursuing **BS in Artificial Intelligence** (Grade A) at Shifa Tameer-e-Millat University since 2024\n• 🚀 Built and deployed **5+ AI/ML applications**, including a multi-agent trip planner\n• 🏆 **IBM-certified** in Deep Learning & Neural Networks (Coursera, 2026)\n• 💼 Active **freelancer on Fiverr** offering ML and prompt engineering services\n• 🔥 Passionate about turning ideas into production ML systems\n\nWant to know about his projects, skills, or how to hire him?`,
       topic: "about",
@@ -160,6 +160,18 @@ function getBotResponse(
   }
 
   // Individual projects
+  if (/crop\s?doc|plant|leaf|crop disease|farmer|agricultur/.test(q)) {
+    return {
+      text: `**CropDoc GB — AI Plant Disease Scanner** 🌿\n\nPoint a phone or laptop camera at a leaf and it names the likely disease live, or upload a photo for a report in **English and Urdu**. It shows where the model looked (Grad-CAM) and says "not sure, ask an expert" instead of guessing.\n\n• **68.1%** accuracy on real-world photos, up from 23.4% when trained on lab photos only\n• **97.3%** on lab test photos\n• MobileNetV3 + ONNX Runtime, FastAPI and React\n\nTry it at cropdoc-gb.vercel.app`,
+      topic: "cropdoc",
+    };
+  }
+  if (/\brizvi\b|\brice\b|chawal/.test(q)) {
+    return {
+      text: `**Rizvi Rice — Shop Website & Dashboard** 🍚\n\nA website for a rice commission shop in Rawalpindi with prices, WhatsApp ordering, a gallery and star ratings. The owner updates everything from a phone through a Firebase dashboard, and a Roman Urdu chatbot answers customers from the live price list.\n\nSee it at rizvi-pi.vercel.app`,
+      topic: "rizvi",
+    };
+  }
   if (/diabetes|health|clinical|medical/.test(q)) {
     return {
       text: `**Diabetes Risk Assessment** 🏥\n\nA clinical ML screening tool that predicts diabetes probability from 8 routine health measurements. Uses an **ensemble** of Random Forest, Logistic Regression, and Gradient Boosting — trained on the Pima Indians Diabetes dataset (768 records).\n\n🔗 Live: diabetes-prediction-app-rho.vercel.app`,
@@ -184,7 +196,7 @@ function getBotResponse(
       topic: "loan",
     };
   }
-  if (/cat|dog|image\s?class|cnn|convolution|computer\s?vision/.test(q)) {
+  if (/\bcats?\b|\bdogs?\b|image\s?class|\bcnn\b|convolution|computer\s?vision/.test(q)) {
     return {
       text: `**Image Classification (Cat vs Dog)** 🐱🐶\n\nA **Convolutional Neural Network** that classifies images as cats or dogs. Built with TensorFlow/Keras and OpenCV.\n\nCovers: image preprocessing, augmentation, CNN architecture, training and evaluation. It's a learning project and the code isn't published yet.`,
       topic: "cnn",

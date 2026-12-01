@@ -248,6 +248,15 @@
   color: #4854d9;
   font-weight: 600;
 }
+.certOther {
+  margin-top: 1.4mm;
+  font-size: 8.3pt;
+  color: #64748b;
+}
+.certOther a {
+  color: #4854d9;
+  font-weight: 600;
+}
 .muted {
   color: #475569;
 }

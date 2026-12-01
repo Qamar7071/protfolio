@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import { ArrowLeft, Download, Github, Globe, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 
@@ -176,6 +177,17 @@ export default function ResumePage() {
                 </li>
               ))}
             </ul>
+            {RESUME.otherCertifications.length > 0 && (
+              <p className={styles.certOther}>
+                Also:{" "}
+                {RESUME.otherCertifications.map((c, i, all) => (
+                  <Fragment key={c.href}>
+                    <a href={c.href}>{c.title}</a> ({c.issuer})
+                    {i < all.length - 2 ? ", " : i === all.length - 2 ? " and " : "."}
+                  </Fragment>
+                ))}
+              </p>
+            )}
           </section>
         </div>
       </article>

@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
   role: "AI/ML Engineer",
   tagline: "I build, evaluate, and deploy practical machine-learning applications.",
   description:
-    "Portfolio of Qamar Abbas, an AI/ML engineer and Python developer in Islamabad, Pakistan. Deployed machine-learning apps, a multi-agent trip planner and a Karakoram Highway road-risk model, built while studying BS Artificial Intelligence at Shifa Tameer-e-Millat University.",
+    "Portfolio of Qamar Abbas, an AI/ML engineer and Python developer in Islamabad, Pakistan. Deployed machine-learning apps, an AI plant-disease scanner, a multi-agent trip planner and a Karakoram Highway road-risk model, built while studying BS Artificial Intelligence at Shifa Tameer-e-Millat University.",
   url: SITE_URL,
   ogImage: "/og-image.png",
   location: "Islamabad, Pakistan",
@@ -69,7 +69,7 @@ export const ABOUT = {
     "I'm Qamar Abbas — an AI/ML Engineer and Python Developer who turns real datasets into working, deployed applications. I'm pursuing my BS in Artificial Intelligence at Shifa Tameer-e-Millat University and ship what I learn as live projects.",
   paragraphs: [
     "My foundation is hands-on machine learning. I've completed IBM's Deep Learning & Neural Networks with Keras and Andrew Ng's Supervised Machine Learning course (DeepLearning.AI × Stanford Online), and I apply that work in scikit-learn, TensorFlow, and Keras — from preprocessing and model comparison to honest train/test evaluation.",
-    "Lately I've been moving from models to AI products. Vanderbilt University's courses on custom GPT assistants and agentic AI shaped Raahi, a multi-agent trip planner for Northern Pakistan, and the OpenAI-powered USWA school assistant. I also built a calibrated road-risk model for the Karakoram Highway.",
+    "Lately I've been moving from models to AI products. Vanderbilt University's courses on custom GPT assistants and agentic AI shaped Raahi, a multi-agent trip planner for Northern Pakistan, and the OpenAI-powered USWA school assistant. I also built CropDoc GB, a plant-disease scanner for farmers in Gilgit-Baltistan that says when it isn't sure, and a calibrated road-risk model for the Karakoram Highway.",
     "I put my work online so people can try it: most projects run as live apps on Vercel or Render, with the code on GitHub. Based in Islamabad, Pakistan, I'm looking for an entry-level role or internship in Python, backend or AI engineering, and I take freelance work.",
   ],
   keyPoints: [
@@ -127,6 +127,29 @@ export const SKILL_CATEGORIES = [
    PROJECTS — real deployed work with full methodology
    ========================================================= */
 export const PROJECTS = [
+  {
+    id: "cropdoc-gb",
+    title: "CropDoc GB — AI Plant Disease Scanner",
+    category: "AI / ML",
+    description:
+      "Point a phone or laptop camera at a leaf and it names the likely disease live, like a scanner, or upload a photo for a plant report in English and Urdu. It shows where the model looked, gives a calibrated confidence, and says \"not sure, ask an expert\" instead of guessing.",
+    image: "/projects/cropdoc-gb.webp",
+    tech: ["Python", "PyTorch", "MobileNetV3", "ONNX Runtime", "FastAPI", "React", "TypeScript"],
+    liveUrl: "https://cropdoc-gb.vercel.app/",
+    githubUrl: "https://github.com/Qamar7071/cropdoc-gb",
+    dataset:
+      "54,305 PlantVillage lab photos in 38 classes, split by physical leaf so no leaf lands in both training and test, plus 1,545 real-world PlantDoc photos for training and 646 held out for testing.",
+    methodology:
+      "MobileNetV3-Large (ImageNet-pretrained) fine-tuned on lab and real-world photos with background randomisation, so the plain lab background stops being a shortcut. Temperature-scaled probabilities, an energy-based \"unsupported\" check and a photo-quality check decide when it answers, and Grad-CAM shows where it looked. Exported to ONNX (12 MB, about 6 ms per photo on a CPU) and served by FastAPI behind a React app that installs like a phone app.",
+    evaluation: [
+      "Real-world photos: 68.1% accuracy, up from 23.4% for the same model trained on lab photos only",
+      "79.3% on real-world photos when the farmer picks the crop; 97.3% on lab test photos",
+      "Calibration error 0.074 on real-world photos, and 85.2% correct when it says it is confident",
+    ],
+    disclaimer:
+      "General guidance only, not a diagnosis: please consult an agriculture expert. Real-world scores come from public web photos (PlantDoc), not yet from Gilgit-Baltistan fields.",
+    featured: true,
+  },
   {
     id: "raahi-ai-travel-concierge",
     title: "Raahi — Multi-Agent Trip Planner",
@@ -295,6 +318,25 @@ export const PROJECTS = [
     featured: false,
   },
   {
+    id: "rizvi-rice-shop",
+    title: "Rizvi Rice — Shop Website & Dashboard",
+    category: "Web Development",
+    description:
+      "Website for a rice commission shop in Rawalpindi: rice varieties with prices, WhatsApp ordering, a photo gallery and customer star ratings, plus a dashboard where the owner changes prices, pictures, contacts and social links from any phone, without a developer.",
+    image: "/projects/rizvi-rice.webp",
+    tech: ["HTML", "CSS", "JavaScript", "Firebase", "Vercel"],
+    liveUrl: "https://rizvi-pi.vercel.app/",
+    githubUrl: "https://github.com/Qamar7071/rizvi",
+    methodology:
+      "Static pages read live data from Firebase Firestore. Security rules let anyone read and only the owner write, and photos are cropped and compressed in the browser before they are saved, so no paid storage plan is needed. A Roman Urdu chatbot answers price, stock, timing, delivery and location questions from the live price list and an owner-editable knowledge base.",
+    evaluation: [
+      "The owner manages rice, prices, pictures, gallery, contacts and chatbot answers alone",
+      "The chatbot never invents prices or offers: unknown questions go to the owner on WhatsApp",
+      "Runs entirely in the browser: no server, AI subscription or monthly cost",
+    ],
+    featured: false,
+  },
+  {
     id: "image-classifier-cnn",
     title: "Image Classification (Cat vs Dog)",
     category: "AI / ML",
@@ -353,6 +395,19 @@ export const CERTIFICATES = [
     featured: true,
   },
   {
+    id: "deeplearning-ai-agentic-ai",
+    kind: "course",
+    title: "Agentic AI",
+    provider: "DeepLearning.AI",
+    platform: "Coursera",
+    date: "Nov 30, 2026",
+    verifyUrl: "https://coursera.org/verify/I7AT5HF1NWQR",
+    image: "/certificates/deeplearning-ai-agentic-ai.webp",
+    pdfUrl: "/certificates/deeplearning-ai-agentic-ai.pdf",
+    skills: ["Agentic AI", "AI Agents", "Tool Use", "Multi-agent Systems"],
+    featured: true,
+  },
+  {
     id: "openai-gpts",
     kind: "course",
     title: "OpenAI GPTs: Creating Your Own Custom AI Assistants",
@@ -389,6 +444,7 @@ export const CERTIFICATES = [
     image: "/certificates/uci-problem-solving-decision-making.webp",
     pdfUrl: "/certificates/uci-problem-solving-decision-making.pdf",
     skills: ["Problem Solving", "Decision Making"],
+    track: "professional",
     featured: true,
   },
   {
@@ -402,6 +458,7 @@ export const CERTIFICATES = [
     image: "/certificates/microsoft-operational-planning.webp",
     pdfUrl: "/certificates/microsoft-operational-planning.pdf",
     skills: ["Operational Planning", "Problem Solving"],
+    track: "professional",
     featured: true,
   },
   {
@@ -489,7 +546,7 @@ export const EXPERIENCE = [
     period: "2024 — Present",
     location: "Islamabad, Pakistan",
     description:
-      "Built and deployed end-to-end ML and AI applications: a multi-agent trip planner, a calibrated road-risk model for the Karakoram Highway, diabetes, GPA and loan predictors, and a school chatbot. Most run live on Vercel or Render, with code on GitHub.",
+      "Built and deployed end-to-end ML and AI applications: a plant-disease scanner with live camera detection, a multi-agent trip planner, a calibrated road-risk model for the Karakoram Highway, diabetes, GPA and loan predictors, and a school chatbot, plus a shop website with an owner dashboard. Most run live on Vercel or Render, with code on GitHub.",
     tags: ["Python", "Flask", "scikit-learn", "OpenAI API", "Vercel", "Render"],
   },
 ] as const;
