@@ -99,7 +99,7 @@ function getBotResponse(
   // About / who
   if (/^(who|about|introduce|yourself|qamar)$/.test(q) || /who\s(is|are)/.test(q) || /tell.+about\s+(him|qamar|you|yourself)\b/.test(q)) {
     return {
-      text: `**Qamar Abbas** is an ambitious AI/ML student and Python developer based in ${SITE_CONFIG.location} 🇵🇰\n\n• 🎓 Pursuing **BS in Artificial Intelligence** (Grade A) at Shifa Tameer-e-Millat University since 2024\n• 🚀 Built and deployed **5+ AI/ML applications**, including a multi-agent trip planner\n• 🏆 **IBM-certified** in Deep Learning & Neural Networks (Coursera, 2026)\n• 💼 Active **freelancer on Fiverr** offering ML and prompt engineering services\n• 🔥 Passionate about turning ideas into production ML systems\n\nWant to know about his projects, skills, or how to hire him?`,
+      text: `**Qamar Abbas** is an ambitious AI/ML student and Python developer based in ${SITE_CONFIG.location} 🇵🇰\n\n• 🎓 Pursuing **BS in Artificial Intelligence** (CGPA 3.5/4.0) at Shifa Tameer-e-Millat University since October 2024\n• 🚀 Built and deployed **5+ AI/ML applications**, including a multi-agent trip planner\n• 🏆 **IBM-certified** in Deep Learning & Neural Networks (Coursera, 2026)\n• 💼 Active **freelancer on Fiverr** offering ML and prompt engineering services\n• 🔥 Passionate about turning ideas into production ML systems\n\nWant to know about his projects, skills, or how to hire him?`,
       topic: "about",
     };
   }
@@ -107,7 +107,7 @@ function getBotResponse(
   // Education / university
   if (/education|study|studies|degree|university|college|graduation|qualifi|learn|shifa|school/.test(q)) {
     return {
-      text: `Qamar is currently pursuing his **Bachelor of Science in Artificial Intelligence** at **Shifa Tameer-e-Millat University**, Islamabad. 🎓\n\n• 📅 Started: 2024\n• 📚 Currently in **4th semester**\n• 🎯 Focus: Machine Learning, Data Science, Python\n• ⭐ Grade: A\n\nHe complements his degree with real-world projects and industry certifications like IBM's Deep Learning course.`,
+      text: `Qamar is currently pursuing his **Bachelor of Science in Artificial Intelligence** at **Shifa Tameer-e-Millat University**, Islamabad. 🎓\n\n• 📅 Started: October 2024\n• ⭐ CGPA: **3.5 / 4.0**\n• 🛰️ Final Year Project: **Glacier Lake Watch** (glacial lake flood risk from Sentinel-2 imagery)\n• 🎯 Focus: Machine Learning, Data Science, Python\n\nHe complements his degree with real-world projects and industry certifications like IBM's Deep Learning course.`,
       topic: "education",
     };
   }
@@ -209,7 +209,7 @@ function getBotResponse(
       (c) => `• **${c.title}** — ${c.provider} (${c.date})`,
     ).join("\n");
     return {
-      text: `Qamar has **${CERTIFICATES.length} certifications** 🏆\n\n${list}\n\nThe ${CERTIFICATES.filter((c) => c.verifyUrl !== "#").length} Coursera certificates (IBM, DeepLearning.AI, Vanderbilt, Microsoft and UC Irvine) each have a verification link. See the Certifications section for details!`,
+      text: `Qamar has **${CERTIFICATES.length} certifications** 🏆\n\n${list}\n\nThe ${CERTIFICATES.filter((c) => c.verifyUrl !== "#").length} Coursera certificates (IBM, DeepLearning.AI, Michigan, Vanderbilt, Microsoft and UC Irvine) each have a verification link. See the Certifications section for details!`,
       topic: "certifications",
     };
   }
@@ -251,7 +251,7 @@ function getBotResponse(
   // Resume
   if (/resume|\bcv\b|download|pdf/.test(q)) {
     return {
-      text: `Qamar's one-page resume is at **/resume** (open it from the **Resume** button in the navbar), with a PDF download. 📄\n\nIt covers:\n• BS Artificial Intelligence at Shifa Tameer-e-Millat University\n• Raahi, KKH Road Status and four more deployed projects, with live and code links\n• Freelance work on Fiverr\n• ${CERTIFICATES.filter((c) => c.verifyUrl !== "#").length} verifiable Coursera certificates (IBM, DeepLearning.AI, Vanderbilt, Microsoft, UC Irvine)\n• Skills grouped by area`,
+      text: `Qamar's one-page resume is at **/resume** (open it from the **Resume** button in the navbar), with a PDF download. 📄\n\nIt covers:\n• BS Artificial Intelligence at Shifa Tameer-e-Millat University\n• Glacier Lake Watch (Final Year Project), the AI travel agent, the KKH road risk system and two ML web apps\n• Freelance work: the USWA school chatbot and Fiverr\n• Key certificates (DeepLearning.AI & Stanford, IBM, Vanderbilt, UC Irvine, Corvit Academy)\n• Skills grouped by area`,
       topic: "resume",
     };
   }

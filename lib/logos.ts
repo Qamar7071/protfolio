@@ -59,6 +59,8 @@ const LOGOS: Record<string, Logo> = {
   fiverr: l("fiverr.svg", true),
   microsoft: l("microsoft.svg"),
   uci: l("uci.png", true),
+  universityofmichigan: l("umich.png"),
+  umich: l("umich.png"),
   universityofcaliforniairvine: l("uci.png", true),
 
   // ---- Contact channels ----

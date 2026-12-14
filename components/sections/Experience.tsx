@@ -2,10 +2,10 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { ArrowUpRight, Download, MapPin } from "lucide-react";
+import { ArrowUpRight, Bot, Download, MapPin } from "lucide-react";
 
 import { EDUCATION, EXPERIENCE, SITE_CONFIG } from "@/lib/constants";
-import BrandLogo from "@/components/ui/BrandLogo";
+import BrandLogo, { getLogo } from "@/components/ui/BrandLogo";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Magnetic from "@/components/fx/Magnetic";
 import { Reveal } from "@/components/fx/Reveal";
@@ -118,7 +118,11 @@ function TimelineItem({ entry, last }: { entry: Entry; last: boolean }) {
           transition={{ type: "spring", stiffness: 260, damping: 18 }}
           className="grid place-items-center w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white ring-8 ring-ink-950"
         >
-          <BrandLogo name={entry.logo} size={entry.logo === "STMU" ? 40 : 28} square />
+          {getLogo(entry.logo) ? (
+            <BrandLogo name={entry.logo} size={entry.logo === "STMU" ? 40 : 28} square />
+          ) : (
+            <Bot className="w-6 h-6 text-primary-600" aria-hidden="true" />
+          )}
         </motion.div>
       </div>
 

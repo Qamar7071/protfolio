@@ -6,8 +6,8 @@ Personal portfolio of **Qamar Abbas**, an AI/ML engineer and Python developer in
 
 ## What's on the site
 
-- **Projects** with dataset, method, results and live/code links: CropDoc GB (AI plant-disease scanner with live camera detection), Raahi (multi-agent trip planner), KKH Road Status (calibrated road-risk model), Diabetes Risk Assessment, USWA AI Assistant, GPA and loan predictors, UniPredict, Rizvi Rice (shop website with an owner dashboard), and more.
-- **Certifications**: seven verifiable Coursera certificates (IBM, DeepLearning.AI, Stanford Online, Vanderbilt, Microsoft, UC Irvine) plus school courses and awards.
+- **Projects** with dataset, method, results and live/code links: CropDoc GB (AI plant-disease scanner with live camera detection), Raahi (multi-agent trip planner), KKH Road Status (calibrated road-risk model), Diabetes Risk Assessment, USWA AI Assistant, GPA and loan predictors, UniPredict, Rang-o-Dastakari (handmade crochet shop with a customisation studio), Rizvi Rice (shop website with an owner dashboard), Glacier Lake Watch (final-year project, in progress), and more.
+- **Certifications**: eleven verifiable Coursera certificates (IBM, DeepLearning.AI, Stanford Online, University of Michigan, Vanderbilt, Microsoft, UC Irvine), a Corvit Academy machine-learning course, plus school courses and awards.
 - **Resume** at `/resume`: a one-page A4 CV rendered from the same data as the site, printable and exported to `public/resume.pdf`.
 - Services, experience, a WhatsApp-based project inquiry form and a small rule-based chatbot.
 
@@ -42,7 +42,7 @@ npm run build && npm run start
 | Path | What it holds |
 | --- | --- |
 | `lib/constants.ts` | All portfolio content: profile, skills, projects, certificates, services, experience |
-| `lib/resume.ts` | Resume content (bullets, skills, links), built on `constants.ts` |
+| `lib/resume.ts` | Content of the `/resume` web page, kept in sync with `public/resume.pdf` |
 | `lib/logos.ts` | Name → logo map for tool and organisation logos in `public/logos` |
 | `app/resume/` | The printable resume page |
 | `components/sections/` | One component per section of the home page |
@@ -51,9 +51,7 @@ npm run build && npm run start
 
 ## Updating the resume PDF
 
-1. Edit `lib/resume.ts` (or `lib/constants.ts`).
-2. Run the site, open `/resume`, press **Print** and choose **Save as PDF** (A4, margins *None*, background graphics on).
-3. Save it as `public/resume.pdf` and commit.
+`public/resume.pdf` is Qamar's own resume file (the "Download résumé" buttons serve it). The `/resume` web page shows the same content from `lib/resume.ts`, so when the PDF changes, update that file to match.
 
 ## Site URL
 

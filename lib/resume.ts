@@ -5,18 +5,9 @@
    ========================================================= */
 import { CERTIFICATES, EDUCATION, SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
 
+const verify = (id: string) => CERTIFICATES.find((c) => c.id === id)?.verifyUrl ?? "";
+
 const strip = (url: string) => url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
-
-type Certificate = (typeof CERTIFICATES)[number];
-
-/* verified (Coursera) certificates, newest first by full date */
-const VERIFIED_CERTS = CERTIFICATES.filter((c) => c.verifyUrl !== "#")
-  .slice()
-  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
-/* non-technical courses are grouped on one line so the resume stays one page */
-const isProfessional = (c: Certificate) => "track" in c && c.track === "professional";
-const SHORT_ISSUER: Record<string, string> = { "University of California, Irvine": "UC Irvine" };
 
 export const RESUME = {
   name: SITE_CONFIG.fullName,
@@ -30,122 +21,141 @@ export const RESUME = {
     { kind: "linkedin", label: strip(SOCIAL_LINKS.linkedin), href: SOCIAL_LINKS.linkedin },
   ],
 
-  summary:
-    "AI student and Python developer who builds machine-learning apps end to end, from data preparation to evaluation and a live web app. Looking for an entry-level Python, backend or AI engineering role, or an internship.",
+  // Mirrors the resume PDF in /public/resume.pdf (Qamar's own resume)
+  summary: "",
 
   skills: [
-    { label: "Languages", value: "Python, SQL (SQLite), JavaScript, Java (basic), C++ (coursework)" },
-    {
-      label: "Machine learning",
-      value: "scikit-learn, TensorFlow, Keras, pandas, NumPy, Matplotlib; ensembles, gradient boosting, CNNs",
-    },
-    { label: "AI and LLMs", value: "OpenAI API, multi-agent orchestration, LLM tool calling, prompt engineering, custom GPTs" },
-    {
-      label: "Backend and web",
-      value: "Flask, REST/JSON APIs, SQLite, Git, GitHub, Vercel, Render; React and Next.js (learning)",
-    },
+    { label: "Programming", value: "Python, Java, C++, SQL, HTML/CSS" },
+    { label: "ML & Data", value: "Scikit-learn, Keras, Pandas, NumPy, Matplotlib, data preprocessing, ML pipelines" },
+    { label: "Web & Databases", value: "Flask, Netlify, MySQL, SQLite" },
+    { label: "AI", value: "Prompt engineering, AI chatbots, agentic AI fundamentals, Sentinel-2 satellite imagery" },
+    { label: "Tools", value: "GitHub, VS Code, PyCharm, NetBeans" },
   ],
 
   projects: [
     {
-      title: "Raahi",
-      subtitle: "Multi-agent AI trip planner for Northern Pakistan",
-      stack: "Python, LLM APIs, JavaScript",
+      title: "Glacier Lake Watch",
+      subtitle: "Final Year Project",
+      stack: "Python, Sentinel-2 satellite imagery",
+      period: "Oct 2026 – Present",
+      links: [] as { label: string; href: string }[],
+      bullets: [
+        "Tracks glacial lake growth in Gilgit-Baltistan and flags Glacial Lake Outburst Flood (GLOF) risk.",
+        "Starting with Shishper Lake (Hunza), with the goal of a real-world early-warning tool for local communities.",
+      ],
+    },
+    {
+      title: "AI Travel Agent – Northern Pakistan",
+      subtitle: "",
+      stack: "Python, JavaScript, AI chat",
+      period: "Oct 2026",
       links: [
         { label: "north-kappa-ivory.vercel.app", href: "https://north-kappa-ivory.vercel.app/" },
-        { label: "github.com/Qamar7071/Agent", href: "https://github.com/Qamar7071/Agent" },
+        { label: "Code", href: "https://github.com/Qamar7071/Agent" },
       ],
       bullets: [
-        "Built a master orchestrator that sends each request only to the specialist agents it needs (itinerary, weather, route, budget, stays, safety, packing) and runs independent agents in parallel.",
-        "Gave the chat agent 12 server-side tools and an optional backup LLM provider (OpenAI, Groq or Gemini); plans are stress-tested with what-if scenarios before changes are accepted.",
+        "Built an AI trip planner for 8 Gilgit-Baltistan destinations that creates day-by-day itineraries in chat.",
+        "Integrated drive times, lodging with PKR price ranges, live weather and Google Maps directions.",
       ],
     },
     {
-      title: "KKH Road Status",
-      subtitle: "Blockage-risk forecasts for the Karakoram Highway",
-      stack: "Python, scikit-learn",
+      title: "KKH Road Risk System",
+      subtitle: "",
+      stack: "Python, machine learning",
+      period: "Oct 2026",
       links: [
         { label: "kkh-road-status.vercel.app", href: "https://kkh-road-status.vercel.app/" },
-        { label: "github.com/Qamar7071/KKH-Road-Status", href: "https://github.com/Qamar7071/KKH-Road-Status" },
+        { label: "Code", href: "https://github.com/Qamar7071/KKH-Road-Status" },
       ],
       bullets: [
-        "Trained a calibrated gradient-boosting model with monotonic constraints that forecasts next-day blockage risk for 8 segments, Havelian to Khunjerab; the same trees run in the browser for a what-if simulator.",
-        "ROC-AUC 0.944 and PR-AUC 0.347 (about 14× chance) on a simulated bootstrap dataset, ahead of logistic-regression (0.928) and season-only (0.717) baselines.",
+        "Split the Karakoram Highway into independent segments, pairing each segment's reported status with a predicted landslide/closure risk tier (Low / Medium / High).",
+        "Designed for traveler safety: every report carries a source and timestamp, stale data reverts to \"Unknown,\" and the model never labels a road \"safe\" without evidence.",
       ],
     },
     {
-      title: "Diabetes Risk Assessment",
-      subtitle: "Clinical screening web app",
-      stack: "Flask, scikit-learn",
+      title: "Pakistani University Admission Predictor",
+      subtitle: "",
+      stack: "Python, Flask, Scikit-learn",
+      period: "Jul 2026",
+      links: [{ label: "Code", href: "https://github.com/Qamar7071/unipredict-pakistan" }],
+      bullets: [
+        "Built a full-stack ML web app predicting admission chances with official aggregate formulas for 20+ universities.",
+        "Added student authentication and auto-retraining that fixed model breakage across Scikit-learn versions.",
+      ],
+    },
+    {
+      title: "Clinical Risk Screening App",
+      subtitle: "",
+      stack: "Python, Flask, Scikit-learn",
+      period: "Jul 2026",
       links: [
         { label: "diabetes-prediction-app-rho.vercel.app", href: "https://diabetes-prediction-app-rho.vercel.app/" },
         { label: "Code", href: "https://github.com/Qamar7071/diabetes-prediction-app" },
       ],
       bullets: [
-        "Compared Logistic Regression, Random Forest and Gradient Boosting on the Pima dataset (768 records); the best reaches 77.92% test accuracy and is served by a Flask JSON API behind a risk-gauge UI.",
-      ],
-    },
-    {
-      title: "USWA AI Assistant",
-      subtitle: "Knowledge-base school chatbot",
-      stack: "Flask, OpenAI API, SQLite",
-      links: [
-        { label: "uswa-ai-assistant-2.onrender.com", href: "https://uswa-ai-assistant-2.onrender.com/" },
-        { label: "Code", href: "https://github.com/Qamar7071/uswa-ai-assistant" },
-      ],
-      bullets: [
-        "Scoped chatbot that answers admissions, fees, timings and holiday questions for a Gilgit-Baltistan school, with chat history in SQLite and an admin dashboard.",
-      ],
-    },
-    {
-      title: "More ML apps",
-      subtitle: "GPA predictor, LoanCheck, UniPredict",
-      stack: "Flask, scikit-learn",
-      links: [
-        { label: "GPA", href: "https://gpa-predictor-woad.vercel.app/" },
-        { label: "LoanCheck", href: "https://loan-predictor-sigma.vercel.app/" },
-        { label: "UniPredict code", href: "https://github.com/Qamar7071/unipredict-pakistan" },
-      ],
-      bullets: [
-        "Linear Regression GPA predictor (R² 0.608, RMSE 0.247), Logistic Regression loan-eligibility prototype (84% accuracy, ROC-AUC 0.93) and a two-model admission predictor for 20+ universities (~87.8% accuracy), all on synthetic data.",
+        "Compared Logistic Regression, Random Forest and Gradient Boosting for diabetes risk; best model ~78% accuracy.",
       ],
     },
   ],
 
   experience: [
     {
-      role: "Freelance Python & ML Developer",
+      role: "Freelance AI Developer",
+      org: "USWA Education System (client project)",
+      where: "Gilgit-Baltistan, Pakistan",
+      period: "May 2026",
+      bullets: [
+        "Built and deployed a bilingual (Roman Urdu/English) AI chatbot on Netlify that answers parent and student questions on admissions, fees, school timings and contact details.",
+        "Designed a hybrid FAQ + AI response flow so common questions receive consistent, pre-approved answers.",
+      ],
+    },
+    {
+      role: "Freelance Python & Machine Learning Developer",
       org: "Fiverr",
       where: "Remote",
-      period: "2024 – Present",
+      period: "May 2026 – Present",
       bullets: [
-        "Deliver Python data analysis, machine-learning models and prompt engineering for clients, including custom ChatGPT prompt systems for real-estate professionals and data-science projects for startups and students.",
+        "Offer Python data analysis, machine learning model building and prompt engineering services.",
+        "Created a package of 50 custom ChatGPT prompts for real estate agents covering property listings, client emails and social media content; promoted it across LinkedIn, Facebook and WhatsApp.",
       ],
     },
   ],
 
   education: {
-    degree: EDUCATION.degree,
+    degree: "Bachelor of Science in Artificial Intelligence",
     school: EDUCATION.school,
-    where: "Islamabad",
+    where: "Islamabad, Pakistan",
     period: EDUCATION.period.replace("—", "–"),
-    details: `${EDUCATION.grade}, ${EDUCATION.semester}. Coursework: linear algebra, algorithms in C++, AI fundamentals.`,
+    details: "CGPA: 3.5/4.0. Relevant coursework: Data Structures & Algorithms, Object-Oriented Programming, Linear Algebra, AI.",
   },
 
-  // AI/ML certificates, newest first (the resume shows month and year only)
-  certifications: VERIFIED_CERTS.filter((c) => !isProfessional(c)).map((c) => ({
-    title: c.title,
-    issuer: c.platform.includes("Stanford Online") ? `${c.provider} and Stanford Online` : c.provider,
-    date: c.date.replace(/ \d+,/, ""),
-    href: c.verifyUrl,
-  })),
+  certifications: [
+    {
+      title: "Supervised Machine Learning: Regression and Classification",
+      issuer: "DeepLearning.AI & Stanford Online, Coursera",
+      date: "Oct 2026",
+      href: verify("supervised-machine-learning"),
+    },
+    {
+      title: "Introduction to Deep Learning & Neural Networks with Keras",
+      issuer: "IBM, Coursera",
+      date: "Jul 2026",
+      href: verify("ibm-deep-learning-keras"),
+    },
+    {
+      title: "Agentic AI and AI Agents: A Primer for Leaders",
+      issuer: "Vanderbilt University, Coursera",
+      date: "Oct 2026",
+      href: verify("agentic-ai-agents"),
+    },
+    {
+      title: "Effective Problem-Solving and Decision-Making",
+      issuer: "University of California, Irvine, Coursera",
+      date: "Oct 2026",
+      href: verify("uci-problem-solving-decision-making"),
+    },
+    { title: "Machine Learning", issuer: "Corvit Academy (government-sponsored program)", date: "", href: "" },
+  ],
 
-  // problem-solving and planning courses share one compact line
-  otherCertifications: VERIFIED_CERTS.filter(isProfessional).map((c) => ({
-    title: c.title,
-    issuer: SHORT_ISSUER[c.provider] ?? c.provider,
-    href: c.verifyUrl,
-  })),
-
-  languages: "English (professional), Urdu (native)",
+  languages: "English (Fluent), Urdu (Native)",
 } as const;

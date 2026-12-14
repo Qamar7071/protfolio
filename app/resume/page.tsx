@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import type { Metadata } from "next";
 import { ArrowLeft, Download, Github, Globe, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 
@@ -22,10 +21,6 @@ const ICONS = {
   linkedin: Linkedin,
 } as const;
 
-/* newest certificate first */
-const CERTS = [...RESUME.certifications].sort(
-  (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-);
 
 export default function ResumePage() {
   return (
@@ -83,10 +78,12 @@ export default function ResumePage() {
           </ul>
         </header>
 
-        <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>Summary</h2>
-          <p className={styles.summary}>{RESUME.summary}</p>
-        </section>
+        {RESUME.summary && (
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>Summary</h2>
+            <p className={styles.summary}>{RESUME.summary}</p>
+          </section>
+        )}
 
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>Skills</h2>
@@ -105,7 +102,8 @@ export default function ResumePage() {
             <div key={p.title} className={styles.item}>
               <div className={styles.itemHead}>
                 <span className={styles.itemTitle}>{p.title}</span>
-                <span className={styles.itemSub}>{p.subtitle}</span>
+                {p.subtitle && <span className={styles.itemSub}>{p.subtitle}</span>}
+                <span className={styles.itemMeta}>{p.period}</span>
               </div>
               <p className={styles.itemLinks}>
                 <span>{p.stack}</span>
@@ -167,27 +165,22 @@ export default function ResumePage() {
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>Certifications</h2>
             <ul className={styles.certs}>
-              {CERTS.map((c) => (
-                <li key={c.href}>
+              {RESUME.certifications.map((c) => (
+                <li key={c.title}>
                   <p className={styles.certTitle}>{c.title}</p>
                   <p className={styles.certMeta}>
-                    {c.issuer}, Coursera, {c.date}.{" "}
-                    <a href={c.href}>Verify</a>
+                    {c.issuer}
+                    {c.date ? `, ${c.date}` : ""}.
+                    {c.href && (
+                      <>
+                        {" "}
+                        <a href={c.href}>Verify</a>
+                      </>
+                    )}
                   </p>
                 </li>
               ))}
             </ul>
-            {RESUME.otherCertifications.length > 0 && (
-              <p className={styles.certOther}>
-                Also:{" "}
-                {RESUME.otherCertifications.map((c, i, all) => (
-                  <Fragment key={c.href}>
-                    <a href={c.href}>{c.title}</a> ({c.issuer})
-                    {i < all.length - 2 ? ", " : i === all.length - 2 ? " and " : "."}
-                  </Fragment>
-                ))}
-              </p>
-            )}
           </section>
         </div>
       </article>
