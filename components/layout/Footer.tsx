@@ -114,7 +114,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-custom py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/40 text-center sm:text-left">
+        <div className="container-custom py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/55 text-center sm:text-left">
           <p>
             © {year} {SITE_CONFIG.fullName}. Designed &amp; built in Islamabad.
           </p>

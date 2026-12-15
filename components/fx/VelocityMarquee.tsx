@@ -4,6 +4,7 @@ import { useRef } from "react";
 import {
   motion,
   useAnimationFrame,
+  useInView,
   useMotionValue,
   useScroll,
   useSpring,
@@ -41,9 +42,11 @@ export default function VelocityMarquee({
   const velocityFactor = useTransform(smoothVelocity, [0, 1000], [0, 4], { clamp: false });
   const x = useTransform(baseX, (v) => `${wrap(-25, -50, v)}%`);
   const direction = useRef(1);
+  const box = useRef<HTMLDivElement>(null);
+  const onScreen = useInView(box, { margin: "100px 0px" });
 
   useAnimationFrame((_, delta) => {
-    if (reduce) return;
+    if (reduce || !onScreen) return;
     let moveBy = direction.current * baseVelocity * (delta / 1000);
     const vf = velocityFactor.get();
     if (vf < 0) direction.current = -1;
@@ -53,7 +56,7 @@ export default function VelocityMarquee({
   });
 
   return (
-    <div className="overflow-hidden whitespace-nowrap flex flex-nowrap">
+    <div ref={box} className="overflow-hidden whitespace-nowrap flex flex-nowrap">
       <motion.div className="flex flex-nowrap whitespace-nowrap will-change-transform" style={{ x }}>
         {[0, 1, 2, 3].map((i) => (
           <span key={i} aria-hidden={i > 0 ? true : undefined} className={cn("block shrink-0", className)}>

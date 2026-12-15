@@ -106,7 +106,7 @@ function TimelineItem({ entry, last }: { entry: Entry; last: boolean }) {
       {/* when / where (desktop) */}
       <Reveal y={20} className="hidden lg:block w-40 shrink-0 pt-3 text-right">
         <p className="font-display font-semibold text-white">{dash(entry.period)}</p>
-        <p className="mt-1 text-sm text-white/45">{entry.location}</p>
+        <p className="mt-1 text-sm text-white/55">{entry.location}</p>
       </Reveal>
 
       {/* node */}
@@ -153,7 +153,7 @@ function TimelineItem({ entry, last }: { entry: Entry; last: boolean }) {
             <p className="mt-1 font-semibold text-secondary-300">{entry.org}</p>
           )}
 
-          <p className="lg:hidden mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/45">
+          <p className="lg:hidden mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/55">
             <span>{dash(entry.period)}</span>
             <span className="inline-flex items-center gap-1">
               <MapPin className="w-3.5 h-3.5" aria-hidden="true" />

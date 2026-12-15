@@ -104,7 +104,7 @@ export default function About() {
             <Reveal delay={0.1} className="spotlight card-dark p-6 sm:p-7">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="eyebrow">Learning path</h3>
-                <span className="text-xs text-white/45">{LEARNING_PATH.length} verified</span>
+                <span className="text-xs text-white/55">{LEARNING_PATH.length} verified</span>
               </div>
 
               <ol className="mt-6 relative space-y-6 before:absolute before:left-[1.4rem] before:top-2 before:bottom-2 before:w-px before:bg-white/10">
@@ -115,7 +115,7 @@ export default function About() {
                     </div>
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-white leading-snug">{c.title}</p>
-                      <p className="mt-1 text-xs text-white/45">
+                      <p className="mt-1 text-xs text-white/55">
                         {c.provider}, {c.date}
                       </p>
                       <a
@@ -162,7 +162,7 @@ export default function About() {
                   <span className="grid place-items-center w-12 h-12 rounded-2xl bg-primary-500/15 text-primary-300 border border-primary-400/20">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </span>
-                  <span className="font-display text-sm text-white/30">0{i + 1}</span>
+                  <span className="font-display text-sm text-white/55">0{i + 1}</span>
                 </div>
                 <h3 className="mt-8 font-display text-xl font-semibold text-white">{kp.title}</h3>
                 <p className="mt-2 text-sm text-white/55 leading-relaxed">

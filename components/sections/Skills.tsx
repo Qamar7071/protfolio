@@ -39,7 +39,7 @@ export default function Skills() {
           return (
             <Reveal key={cat.title} delay={i * 0.1} className="spotlight card-dark p-7 lg:p-8 flex flex-col">
               <div className="flex items-center justify-between">
-                <span className="font-display text-sm text-white/35">0{i + 1}</span>
+                <span className="font-display text-sm text-white/55">0{i + 1}</span>
                 <span className="chip">
                   <span
                     className={cn("w-1.5 h-1.5 rounded-full", learning ? "bg-secondary-300" : "bg-emerald-400")}

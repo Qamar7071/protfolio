@@ -18,7 +18,7 @@ import { lockScroll, unlockScroll } from "@/lib/scroll";
 /*  onFinish fires once it has fully left the screen.                         */
 /* -------------------------------------------------------------------------- */
 const BLOCKS = 5;
-const COUNT_SECONDS = 2;
+const COUNT_SECONDS = 1.5;
 const CURTAIN_EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
 
 interface IntroOverlayProps {

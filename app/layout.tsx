@@ -5,7 +5,7 @@ import { Toaster } from "react-hot-toast";
 import "./globals.css";
 
 import { SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
-import Chatbot from "@/components/ui/Chatbot";
+import ChatbotLazy from "@/components/ui/ChatbotLazy";
 
 /* -------------------------------------------------------------------------- */
 /*  FONTS                                                                     */
@@ -157,12 +157,15 @@ const jsonLd = {
     "Keras",
     "Flask",
     "Prompt Engineering",
+    "Computer Vision",
+    "AI Agents",
+    "SQL",
   ],
 };
 
-/* Runs before first paint: play the page intro only on the home page, on the
-   first visit of a session, and never for people who prefer reduced motion. */
-const INTRO_SCRIPT = `try{if(location.pathname==="/"&&!sessionStorage.getItem("intro-seen")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.setAttribute("data-intro","on")}}catch(e){}`;
+/* Runs before first paint: play the page intro only on the home page, on
+   tablets and larger (phones go straight to content), on the first visit of a session, and never for people who prefer reduced motion. */
+const INTRO_SCRIPT = `try{if(location.pathname==="/"&&window.innerWidth>=768&&!sessionStorage.getItem("intro-seen")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.setAttribute("data-intro","on")}}catch(e){}`;
 
 /* -------------------------------------------------------------------------- */
 /*  ROOT LAYOUT                                                               */
@@ -202,7 +205,7 @@ export default function RootLayout({
         </main>
 
         {/* Global chatbot widget */}
-        <Chatbot />
+        <ChatbotLazy />
 
         {/* Global toast notifications (top-right to avoid overlap with chatbot) */}
         <Toaster

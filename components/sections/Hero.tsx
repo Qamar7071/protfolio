@@ -74,7 +74,7 @@ export default function Hero() {
         className="container-custom w-full flex-1 flex flex-col justify-center pt-24 sm:pt-28 pb-10"
       >
         {/* meta row */}
-        <motion.div {...appear(0.15)} className="flex flex-wrap items-center justify-between gap-3 mb-8 lg:mb-10">
+        <motion.div {...appear(0.15)} className="m-instant flex flex-wrap items-center justify-between gap-3 mb-8 lg:mb-10">
           <span className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur-md pl-3 pr-4 py-1.5 text-xs sm:text-sm text-white/80">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
@@ -90,7 +90,7 @@ export default function Hero() {
         <div className="grid lg:grid-cols-12 gap-14 lg:gap-8 items-center">
           {/* ---------- name + intro ---------- */}
           <div className="lg:col-span-7 xl:col-span-8">
-            <h1 className="font-display font-bold tracking-[-0.055em] leading-[0.86] text-[clamp(4.25rem,19vw,9rem)] lg:text-[clamp(6.5rem,11vw,10.5rem)]">
+            <h1 className="m-instant-deep font-display font-bold tracking-[-0.055em] leading-[0.86] text-[clamp(4.25rem,19vw,9rem)] lg:text-[clamp(6.5rem,11vw,10.5rem)]">
               <span className="sr-only">
                 {SITE_CONFIG.fullName}, {SITE_CONFIG.title}
               </span>
@@ -112,21 +112,21 @@ export default function Hero() {
               </span>
             </h1>
 
-            <motion.div {...appear(1)} className="mt-8 lg:mt-9 max-w-2xl">
+            <motion.div {...appear(1)} className="m-instant mt-8 lg:mt-9 max-w-2xl">
               <p className="font-display text-xl sm:text-2xl lg:text-[1.75rem] text-white leading-snug tracking-tight">
                 AI/ML Engineer <span className="accent text-gradient text-[1.15em] px-0.5">&amp;</span> Python Developer
               </p>
               <p className="mt-3 text-white/60 text-base sm:text-lg leading-relaxed max-w-[48ch]">
                 {SITE_CONFIG.tagline}
               </p>
-              <p className="mt-4 font-mono text-sm text-white/45" aria-live="off">
+              <p className="mt-4 font-mono text-sm text-white/55" aria-live="off">
                 <span className="text-primary-300">&gt;</span> focused_on:{" "}
                 <Scramble words={ROTATING_TITLES} play={intro} className="text-secondary-300" />
                 <span className="inline-block w-2 h-4 -mb-0.5 ml-1 bg-secondary-300/80 animate-pulse" aria-hidden="true" />
               </p>
             </motion.div>
 
-            <motion.div {...appear(1.2)} className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+            <motion.div {...appear(1.2)} className="m-instant mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
               <Magnetic>
                 <a
                   href="#projects"
@@ -154,13 +154,13 @@ export default function Hero() {
             <div className="relative mx-auto w-[min(76vw,340px)] lg:w-full lg:max-w-[390px]">
               <TiltCard max={6} className="rounded-[2rem]" data-cursor="view" data-cursor-label="Hi!">
                 <motion.div
-                  className="relative aspect-[4/5] rounded-[2rem] overflow-hidden border border-white/10 bg-ink-800"
+                  className="m-instant relative aspect-[4/5] rounded-[2rem] overflow-hidden border border-white/10 bg-ink-800"
                   initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
                   animate={intro ? { clipPath: "inset(0% 0% 0% 0%)" } : { clipPath: "inset(100% 0% 0% 0%)" }}
                   transition={{ duration: 1.4, ease: MASK, delay: 0.55 }}
                 >
                   <motion.div
-                    className="absolute inset-0"
+                    className="m-instant absolute inset-0"
                     initial={{ scale: 1.35 }}
                     animate={intro ? { scale: 1 } : { scale: 1.35 }}
                     transition={{ duration: 2, ease: OUT, delay: 0.55 }}
@@ -170,7 +170,7 @@ export default function Hero() {
                       alt={`${SITE_CONFIG.fullName}, ${SITE_CONFIG.title}`}
                       fill
                       priority
-                      quality={90}
+                      quality={80}
                       sizes="(min-width: 1024px) 390px, 76vw"
                       className="object-cover object-center"
                     />
@@ -190,7 +190,7 @@ export default function Hero() {
               {ORBIT.map((o, i) => (
                 <motion.div
                   key={o.name}
-                  className={`absolute z-10 ${o.pos}`}
+                  className={`m-instant absolute z-10 ${o.pos}`}
                   initial={{ opacity: 0, scale: 0.4 }}
                   animate={intro ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.4 }}
                   transition={{ type: "spring", stiffness: 240, damping: 16, delay: 1.5 + i * 0.12 }}
@@ -209,7 +209,7 @@ export default function Hero() {
               {/* rotating badge */}
               <motion.div
                 aria-hidden="true"
-                className="absolute -top-12 -right-4 sm:-right-8 xl:-right-12 z-10 w-28 h-28 sm:w-32 sm:h-32"
+                className="m-instant absolute -top-12 -right-4 sm:-right-8 xl:-right-12 z-10 w-28 h-28 sm:w-32 sm:h-32"
                 initial={{ opacity: 0, rotate: -90, scale: 0.6 }}
                 animate={intro ? { opacity: 1, rotate: 0, scale: 1 } : { opacity: 0, rotate: -90, scale: 0.6 }}
                 transition={{ duration: 1.2, ease: OUT, delay: 1.3 }}

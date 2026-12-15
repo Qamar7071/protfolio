@@ -250,13 +250,13 @@ export default function Contact() {
                       <BrandLogo name={c.logo} size={22} square />
                     </span>
                     <span className="min-w-0 flex-1 transition-transform duration-500 group-hover:translate-x-2">
-                      <span className="block text-xs uppercase tracking-[0.2em] text-white/40">{c.label}</span>
+                      <span className="block text-xs uppercase tracking-[0.2em] text-white/55">{c.label}</span>
                       <span className="block font-semibold text-white truncate group-hover:text-secondary-300 transition-colors">
                         {c.value}
                       </span>
                     </span>
                     <ArrowUpRight
-                      className="w-5 h-5 text-white/30 group-hover:text-secondary-300 group-hover:rotate-45 transition-all duration-500 shrink-0"
+                      className="w-5 h-5 text-white/55 group-hover:text-secondary-300 group-hover:rotate-45 transition-all duration-500 shrink-0"
                       aria-hidden="true"
                     />
                   </a>
@@ -282,7 +282,7 @@ export default function Contact() {
               />
             </ul>
 
-            <p className="mt-10 flex items-center gap-2 text-sm text-white/45">
+            <p className="mt-10 flex items-center gap-2 text-sm text-white/55">
               <MapPin className="w-4 h-4" aria-hidden="true" />
               {SITE_CONFIG.location}, working with clients remotely
             </p>
@@ -472,7 +472,7 @@ export default function Contact() {
                     )}
                   </button>
 
-                  <p className="text-xs text-white/40 text-center">
+                  <p className="text-xs text-white/55 text-center">
                     Hit Send in WhatsApp to deliver it. Nothing is stored on this site.
                   </p>
                 </form>
@@ -525,7 +525,7 @@ function Field({
           {label}
           {required && <span className="text-secondary-300">*</span>}
         </label>
-        {hint && <span className="text-[11px] text-white/40">{hint}</span>}
+        {hint && <span className="text-[11px] text-white/55">{hint}</span>}
       </div>
       {children}
     </div>

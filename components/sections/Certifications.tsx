@@ -63,12 +63,19 @@ export default function Certifications() {
           description={`Courses and awards I've earned. The ${VERIFIED_COUNT} Coursera certificates carry a verification link you can check yourself.`}
         />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-5">
+        {/* phones: one swipeable row; larger screens: bento grid */}
+        <div
+          data-lenis-prevent-touch
+          className="flex sm:grid sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0"
+        >
           {VERIFIED.map((cert, i) => (
             <Reveal
               key={cert.id}
               delay={(i % 3) * 0.08}
-              className={isLarge(i) ? "h-full lg:col-span-3" : "h-full lg:col-span-2"}
+              className={
+                (isLarge(i) ? "lg:col-span-3" : "lg:col-span-2") +
+                " h-full w-[82%] shrink-0 snap-start sm:w-auto sm:shrink"
+              }
             >
               <VerifiedCard cert={cert} large={isLarge(i)} onView={() => setSelected(cert)} />
             </Reveal>
@@ -139,7 +146,7 @@ function VerifiedCard({ cert, large = false, onView }: { cert: Certificate; larg
         >
           {cert.title}
         </h3>
-        <p className="mt-2 text-xs text-white/45">Issued {cert.date}</p>
+        <p className="mt-2 text-xs text-white/55">Issued {cert.date}</p>
         <a
           href={cert.verifyUrl}
           target="_blank"
@@ -169,7 +176,11 @@ function AwardRow({ cert, onView }: { cert: Certificate; onView: () => void }) {
       className="group w-full grid grid-cols-[4.5rem_1fr_auto] sm:grid-cols-[6rem_1fr_auto_auto] items-center gap-4 sm:gap-8 py-5 text-left"
     >
       <span className="relative block aspect-[4/3] rounded-xl overflow-hidden bg-ink-800 border border-white/10">
-        {!img.failed && (
+        {img.failed ? (
+          <span className="absolute inset-0 grid place-items-center text-white/40">
+            <Icon className="w-6 h-6" aria-hidden="true" />
+          </span>
+        ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={img.src}
@@ -184,12 +195,12 @@ function AwardRow({ cert, onView }: { cert: Certificate; onView: () => void }) {
         <span className="block font-display text-lg sm:text-2xl font-semibold tracking-tight text-white transition-all duration-500 group-hover:text-secondary-300 group-hover:translate-x-2">
           {cert.title}
         </span>
-        <span className="mt-1 flex items-center gap-1.5 text-sm text-white/45">
+        <span className="mt-1 flex items-center gap-1.5 text-sm text-white/55">
           <Icon className="w-3.5 h-3.5" aria-hidden="true" />
           {cert.provider}, {cert.platform}
         </span>
       </span>
-      <span className="hidden sm:block text-sm text-white/45 tabular-nums">{cert.date}</span>
+      <span className="hidden sm:block text-sm text-white/55 tabular-nums">{cert.date}</span>
       <span className="grid place-items-center w-10 h-10 rounded-full border border-white/15 text-white/70 transition-all duration-500 group-hover:bg-secondary-300 group-hover:text-ink-950 group-hover:border-secondary-300 group-hover:-rotate-45">
         <ArrowUpRight className="w-4 h-4 rotate-45" aria-hidden="true" />
       </span>

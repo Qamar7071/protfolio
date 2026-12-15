@@ -24,7 +24,11 @@ export default function NeuralCanvas({ className }: { className?: string }) {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // phones and tablets get one still frame: the drifting network is a mouse toy
+    // and a constant 60 fps canvas costs battery and main-thread time there
+    const reduce =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let w = 0;
     let h = 0;
@@ -42,7 +46,7 @@ export default function NeuralCanvas({ className }: { className?: string }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (sameWidth) return;
 
-      const count = Math.round(Math.min(120, Math.max(34, (w * h) / 13000)));
+      const count = Math.round(Math.min(w < 768 ? 48 : 120, Math.max(28, (w * h) / (w < 768 ? 16000 : 13000))));
       nodes = Array.from({ length: count }, () => {
         const roll = Math.random();
         return {

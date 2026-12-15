@@ -84,9 +84,8 @@ export default function Navbar() {
                   go("#home");
                 }}
                 className="group flex items-center gap-3 font-display font-bold text-xl tracking-tight text-white"
-                aria-label={`${SITE_CONFIG.fullName}, back to top`}
               >
-                <span className="relative grid place-items-center w-10 h-10 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md overflow-hidden">
+                <span aria-hidden="true" className="relative grid place-items-center w-10 h-10 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md overflow-hidden">
                   <span className="transition-transform duration-500 ease-[cubic-bezier(.76,0,.24,1)] group-hover:-translate-y-10">Q</span>
                   <span className="absolute translate-y-10 text-secondary-300 transition-transform duration-500 ease-[cubic-bezier(.76,0,.24,1)] group-hover:translate-y-0">A</span>
                 </span>
@@ -94,6 +93,8 @@ export default function Navbar() {
                   {SITE_CONFIG.name}
                   <span className="text-secondary-300">.</span>
                 </span>
+                <span className="sr-only sm:hidden">{SITE_CONFIG.name}</span>
+                <span className="sr-only">, back to top</span>
               </a>
             </Magnetic>
 
@@ -216,7 +217,7 @@ export default function Navbar() {
                         active === link.href.slice(1) ? "text-secondary-300" : "text-white",
                       )}
                     >
-                      <span className="text-xs font-medium tracking-normal text-white/40 w-6">0{i + 1}</span>
+                      <span className="text-xs font-medium tracking-normal text-white/55 w-6">0{i + 1}</span>
                       <span className="transition-transform duration-500 group-hover:translate-x-3">{link.name}</span>
                     </motion.a>
                   </li>
@@ -231,7 +232,7 @@ export default function Navbar() {
                 className="mt-10 grid grid-cols-2 gap-6 text-sm"
               >
                 <div>
-                  <p className="text-white/40 mb-2">Say hello</p>
+                  <p className="text-white/55 mb-2">Say hello</p>
                   <a href={`mailto:${SITE_CONFIG.email}`} className="block text-white break-all">
                     {SITE_CONFIG.email}
                   </a>
@@ -240,7 +241,7 @@ export default function Navbar() {
                   </a>
                 </div>
                 <div>
-                  <p className="text-white/40 mb-2">Islamabad</p>
+                  <p className="text-white/55 mb-2">Islamabad</p>
                   <LocalTime className="text-white" />
                   <a href={SITE_CONFIG.resumePage} className="mt-1 flex items-center gap-1 text-secondary-300">
                     Resume <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

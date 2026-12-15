@@ -154,7 +154,7 @@ function ServiceRow({
             className="absolute inset-0 bg-secondary-300 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(.76,0,.24,1)] group-hover:scale-y-100"
           />
           <span className="relative flex items-center gap-4 sm:gap-8 py-7 sm:py-9 px-1 sm:px-4 text-white transition-colors duration-300 group-hover:text-ink-950">
-            <span className="font-display text-sm sm:text-base text-white/40 group-hover:text-ink-950/60 tabular-nums w-7 sm:w-10 shrink-0 transition-colors">
+            <span className="font-display text-sm sm:text-base text-white/55 group-hover:text-ink-950/60 tabular-nums w-7 sm:w-10 shrink-0 transition-colors">
               {service.number}
             </span>
             <span className="flex-1 min-w-0 font-display font-bold tracking-[-0.035em] text-[clamp(1.6rem,4.6vw,3.75rem)] leading-[1.02] transition-transform duration-500 ease-[cubic-bezier(.76,0,.24,1)] group-hover:translate-x-2 sm:group-hover:translate-x-4">
@@ -190,7 +190,7 @@ function ServiceRow({
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 pt-2 pb-12 px-1 sm:px-4 sm:pl-[4.5rem]">
               <div className="lg:col-span-4">
                 <p className="text-lg text-white/75 leading-relaxed">{service.description}</p>
-                <p className="mt-5 text-sm text-white/45">
+                <p className="mt-5 text-sm text-white/55">
                   <span className="text-white/70">Good fit for:</span> {service.idealFor}
                 </p>
               </div>

@@ -475,11 +475,11 @@ function ChatbotWidget() {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             transition={{ type: "spring", stiffness: 260, damping: 20 }}
-            className="fixed bottom-6 right-6 z-[45] flex items-center gap-2.5 px-5 py-3 rounded-full bg-white text-ink-950 font-semibold shadow-[0_20px_50px_-12px_rgba(0,0,0,0.8)] hover:bg-secondary-300 transition-colors duration-300"
-            aria-label="Open chat"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[45] flex items-center gap-2.5 p-3.5 sm:px-5 sm:py-3 rounded-full bg-white text-ink-950 font-semibold shadow-[0_20px_50px_-12px_rgba(0,0,0,0.8)] hover:bg-secondary-300 transition-colors duration-300"
+            aria-label="Ask Qamar, open chat"
           >
             <MessageCircle className="w-5 h-5" />
-            <span>Ask Qamar</span>
+            <span className="hidden sm:inline">Ask Qamar</span>
             <span className="absolute -top-1 -right-1 flex h-3 w-3">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-400 opacity-75" />
               <span className="relative inline-flex h-3 w-3 rounded-full bg-secondary-300" />
@@ -568,7 +568,7 @@ function ChatbotWidget() {
 
               {messages.length === 1 && !isTyping && !anyStreaming && (
                 <div className="pt-2">
-                  <p className="text-xs text-white/40 font-semibold mb-2 px-1">Try asking:</p>
+                  <p className="text-xs text-white/55 font-semibold mb-2 px-1">Try asking:</p>
                   <div className="flex flex-wrap gap-2">
                     {SUGGESTIONS.map((s) => (
                       <button
@@ -628,7 +628,7 @@ function ChatbotWidget() {
                   <Send className="w-4 h-4" />
                 </button>
               </div>
-              <p className="text-[10px] text-white/40 text-center mt-2 flex items-center justify-center gap-1">
+              <p className="text-[10px] text-white/55 text-center mt-2 flex items-center justify-center gap-1">
                 <Sparkles className="w-2.5 h-2.5" />
                 AI-powered · Notification sent to Qamar via WhatsApp
               </p>
@@ -784,7 +784,7 @@ function ContactFormOverlay({ onClose }: { onClose: () => void }) {
                 )}
               </button>
 
-              <p className="text-[10px] text-white/40 text-center">
+              <p className="text-[10px] text-white/55 text-center">
                 Message opens in WhatsApp — click Send there to deliver.
                 No spam, no data stored.
               </p>

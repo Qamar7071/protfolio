@@ -295,6 +295,22 @@ html.lenis body {
 }
 
 /* =========================================================
+   PHONES: the hero shows up on the first paint (no entrance
+   animation), so the main content appears fast on slow devices.
+   !important wins over the animation's inline styles.
+   ========================================================= */
+@media (max-width: 767px) {
+  .m-instant,
+  .m-instant-deep,
+  .m-instant-deep * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+  }
+}
+
+/* =========================================================
    FILM GRAIN — static noise texture over the home page
    ========================================================= */
 .grain {

@@ -11,7 +11,12 @@ import { setLenis } from "@/lib/scroll";
 /* -------------------------------------------------------------------------- */
 export default function SmoothScroll() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // touch scrolling is already smooth; Lenis only helps wheels and trackpads
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    )
+      return;
 
     const lenis = new Lenis({
       autoRaf: true,

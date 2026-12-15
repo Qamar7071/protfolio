@@ -122,7 +122,7 @@ function HorizontalGallery({ onSelect }: { onSelect: (p: Project) => void }) {
             <span className="h-px w-10 bg-white/25" aria-hidden="true" />
             <span>Selected work</span>
           </p>
-          <div className="flex items-center gap-4 font-display text-sm text-white/45" aria-hidden="true">
+          <div className="flex items-center gap-4 font-display text-sm text-white/55" aria-hidden="true">
             <span className="tabular-nums text-white">{pad(active + 1)}</span>
             <span className="relative block w-44 h-px bg-white/15 overflow-hidden">
               <motion.span style={{ scaleX: bar }} className="absolute inset-0 origin-left bg-secondary-300" />
@@ -231,7 +231,7 @@ function ProjectCard({
   return (
     <article className={cn("group", className)}>
       <div className="flex items-center justify-between mb-4 text-sm">
-        <span className="font-display text-white/40 tabular-nums">
+        <span className="font-display text-white/55 tabular-nums">
           {pad(index + 1)} / {pad(PROJECTS.length)}
         </span>
         <span className="chip">{project.category}</span>
@@ -241,7 +241,7 @@ function ProjectCard({
         max={5}
         role="button"
         tabIndex={0}
-        aria-label={`Open details for ${project.title}`}
+        aria-label={`${project.featured ? "Featured: " : ""}Open details for ${project.title}`}
         data-cursor="view"
         data-cursor-label="Open"
         onClick={onSelect}
@@ -304,7 +304,7 @@ function ProjectImage({ project, className }: { project: Project; className?: st
   if (failed) {
     return (
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 bg-gradient-to-br from-primary-500/20 to-ink-900">
-        <Code2 className="w-12 h-12 text-white/30" aria-hidden="true" />
+        <Code2 className="w-12 h-12 text-white/55" aria-hidden="true" />
         <p className="text-sm font-semibold text-white/50 text-center">{project.title}</p>
       </div>
     );
