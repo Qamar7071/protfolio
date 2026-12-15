@@ -43,7 +43,7 @@ type Topic =
   | "skills" | "projects" | "experience" | "hire" | "contact"
   | "ai" | "fullstack" | "location" | "pricing" | "resume"
   | "education" | "tools" | "about" | "certifications"
-  | "diabetes" | "uswa" | "gpa" | "loan" | "cnn" | "cropdoc" | "rizvi"
+  | "diabetes" | "uswa" | "gpa" | "loan" | "cnn" | "cropdoc" | "rizvi" | "exploregb"
   | "fiverr" | "internship" | "availability"
   | null;
 
@@ -160,6 +160,12 @@ function getBotResponse(
   }
 
   // Individual projects
+  if (/explore\s?gb|ontology|\bowl\b|prot[eé]g[eé]|tourism|knowledge\s?graph/.test(q)) {
+    return {
+      text: `**Explore GB — Tourism Knowledge System** 🏔️\n\nAn interactive guide to Gilgit-Baltistan built on an **OWL 2 ontology** (made in Protégé): 10 districts, 37 destinations, 147 entities and 335 relationships. Its Knowledge Explorer draws how places connect as a live graph, and the ontology was checked with the HermiT reasoner.\n\nSee it at explore-gilgit-baltistan.vercel.app`,
+      topic: "exploregb",
+    };
+  }
   if (/crop\s?doc|plant|leaf|crop disease|farmer|agricultur/.test(q)) {
     return {
       text: `**CropDoc GB — AI Plant Disease Scanner** 🌿\n\nPoint a phone or laptop camera at a leaf and it names the likely disease live, or upload a photo for a report in **English and Urdu**. It shows where the model looked (Grad-CAM) and says "not sure, ask an expert" instead of guessing.\n\n• **68.1%** accuracy on real-world photos, up from 23.4% when trained on lab photos only\n• **97.3%** on lab test photos\n• MobileNetV3 + ONNX Runtime, FastAPI and React\n\nTry it at cropdoc-gb.vercel.app`,

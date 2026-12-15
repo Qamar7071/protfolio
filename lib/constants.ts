@@ -171,6 +171,29 @@ export const PROJECTS = [
     featured: true,
   },
   {
+    id: "explore-gilgit-baltistan",
+    title: "Explore GB — Tourism Knowledge System",
+    category: "Knowledge Graph",
+    description:
+      "An interactive tourism guide to Gilgit-Baltistan built on an OWL ontology: valleys, lakes, peaks, heritage, stays and transport across 10 districts, with a Knowledge Explorer that draws how every place connects as a live relationship graph.",
+    image: "/projects/explore-gb.webp",
+    tech: ["OWL 2", "Protégé", "JavaScript", "SVG", "HTML/CSS"],
+    liveUrl: "https://explore-gilgit-baltistan.vercel.app",
+    githubUrl: "https://github.com/Qamar7071/GB_EXPR",
+    dataset:
+      "A hand-built knowledge base of 147 individuals and 335 relationships: 10 districts, 37 curated destinations, mountains, lakes, accommodation and transport, with real photographs from Wikimedia Commons.",
+    methodology:
+      "Modelled in Protégé as an OWL 2 ontology with three top-level classes (geographical, tourism, infrastructure), object properties such as locatedIn, partOfRange and nearTo with their inverses, and disjointness axioms. One JavaScript data file generates both the website and the .owl file; the explorer draws an SVG ego-network with pan, zoom and relation filters.",
+    evaluation: [
+      "Ontology checked with the HermiT reasoner: consistent, and the inverse links are inferred as expected",
+      "Knowledge Explorer: entity search, relation filters, tree view and the OWL snippet for every entity",
+      "No framework, backend or database: plain HTML, CSS and JavaScript that also opens straight from the file system",
+    ],
+    disclaimer:
+      "Facts that vary between sources are marked Verify on the site, hotels and transport are labelled Verified, Verify or Sample, and no prices or phone numbers are listed.",
+    featured: true,
+  },
+  {
     id: "kkh-road-status",
     title: "KKH Road Status — Havelian to Khunjerab",
     category: "AI / ML",
@@ -395,6 +418,7 @@ export const PROJECT_CATEGORIES = [
   "AI / ML",
   "AI Agent",
   "Web Development",
+  "Knowledge Graph",
 ] as const;
 
 /* =========================================================

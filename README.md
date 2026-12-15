@@ -6,7 +6,7 @@ Personal portfolio of **Qamar Abbas**, an AI/ML engineer and Python developer in
 
 ## What's on the site
 
-- **Projects** with dataset, method, results and live/code links: CropDoc GB (AI plant-disease scanner with live camera detection), Raahi (multi-agent trip planner), KKH Road Status (calibrated road-risk model), Diabetes Risk Assessment, USWA AI Assistant, GPA and loan predictors, UniPredict, Rang-o-Dastakari (handmade crochet shop with a customisation studio), Rizvi Rice (shop website with an owner dashboard), Glacier Lake Watch (final-year project, in progress), and more.
+- **Projects** with dataset, method, results and live/code links: CropDoc GB (AI plant-disease scanner with live camera detection), Raahi (multi-agent trip planner), Explore GB (OWL-ontology tourism knowledge system), KKH Road Status (calibrated road-risk model), Diabetes Risk Assessment, USWA AI Assistant, GPA and loan predictors, UniPredict, Rang-o-Dastakari (handmade crochet shop with a customisation studio), Rizvi Rice (shop website with an owner dashboard), Glacier Lake Watch (final-year project, in progress), and more.
 - **Certifications**: eleven verifiable Coursera certificates (IBM, DeepLearning.AI, Stanford Online, University of Michigan, Vanderbilt, Microsoft, UC Irvine), a Corvit Academy machine-learning course, plus school courses and awards.
 - **Resume** at `/resume`: a one-page A4 CV rendered from the same data as the site, printable and exported to `public/resume.pdf`.
 - Services, experience, a WhatsApp-based project inquiry form and a small rule-based chatbot.
