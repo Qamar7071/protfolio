@@ -43,7 +43,7 @@ type Topic =
   | "skills" | "projects" | "experience" | "hire" | "contact"
   | "ai" | "fullstack" | "location" | "pricing" | "resume"
   | "education" | "tools" | "about" | "certifications"
-  | "diabetes" | "uswa" | "gpa" | "loan" | "cnn" | "cropdoc" | "rizvi" | "exploregb"
+  | "diabetes" | "uswa" | "gpa" | "loan" | "cnn" | "cropdoc" | "rizvi" | "exploregb" | "travelagency"
   | "fiverr" | "internship" | "availability"
   | null;
 
@@ -160,6 +160,12 @@ function getBotResponse(
   }
 
   // Individual projects
+  if (/travel\s?agen|trip\s?plan|\bclaude\b|tool\s?use/.test(q)) {
+    return {
+      text: `**The Travel Agency — AI Travel Agent** ✈️\n\nA trip-planning website where an AI agent (Claude, with 9 tools) chats in English, Urdu or Roman Urdu, builds a budget and day-by-day plan, compares transport and stays, and updates the trip dashboard live. Flask backend with accounts, saved trips and token-usage tracking.\n\nTry it at my-travel-agent-ten.vercel.app`,
+      topic: "travelagency",
+    };
+  }
   if (/explore\s?gb|ontology|\bowl\b|prot[eé]g[eé]|tourism|knowledge\s?graph/.test(q)) {
     return {
       text: `**Explore GB — Tourism Knowledge System** 🏔️\n\nAn interactive guide to Gilgit-Baltistan built on an **OWL 2 ontology** (made in Protégé): 10 districts, 37 destinations, 147 entities and 335 relationships. Its Knowledge Explorer draws how places connect as a live graph, and the ontology was checked with the HermiT reasoner.\n\nSee it at explore-gilgit-baltistan.vercel.app`,

@@ -171,6 +171,27 @@ export const PROJECTS = [
     featured: true,
   },
   {
+    id: "travel-agency-ai-agent",
+    title: "The Travel Agency — AI Travel Agent",
+    category: "AI Agent",
+    description:
+      "A full trip-planning website with a tool-using AI travel agent (Raahi) that chats in English, Urdu or Roman Urdu, builds a budget and day-by-day plan, compares transport and stays, and updates the live trip dashboard as the conversation goes.",
+    image: "/projects/travel-agency.webp",
+    tech: ["Python", "Flask", "Claude API", "Tool use", "SQLAlchemy", "JavaScript"],
+    liveUrl: "https://my-travel-agent-ten.vercel.app/dashboard.html#assistant",
+    githubUrl: "https://github.com/Qamar7071/my_Travel_agent",
+    methodology:
+      "A Flask backend runs a Claude agent loop with nine tools (user profile, destination info, stays, transport comparison, budget, trip plan, custom itinerary, save trip and live web search) and streams replies to the chat. Accounts use hashed passwords; trips, conversations and token usage are stored with SQLAlchemy (SQLite or MySQL). The same budget engine runs in the browser and in Python.",
+    evaluation: [
+      "The agent picks its own tools, and the plan card and dashboard update as soon as it creates or edits a trip",
+      "Cost control: hourly message limit per user, prompt caching and token usage logged in the database",
+      "Falls back to an offline rule-based assistant when no API key is set or the AI service is down",
+    ],
+    disclaimer:
+      "Prices are estimates in PKR and stays are sample listings, not live availability; the agent cannot book or take payments.",
+    featured: true,
+  },
+  {
     id: "explore-gilgit-baltistan",
     title: "Explore GB — Tourism Knowledge System",
     category: "Knowledge Graph",
