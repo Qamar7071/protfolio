@@ -99,11 +99,14 @@ export const metadata: Metadata = {
     },
   },
   icons: {
+    // one sharp file per size, so the browser never has to shrink a big image itself
     icon: [
-      { url: "/favicon.ico?v=3" },
-      { url: "/icon.png?v=3", type: "image/png" },
+      { url: "/favicon-32.png?v=4", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16.png?v=4", sizes: "16x16", type: "image/png" },
+      { url: "/favicon.ico?v=4", sizes: "48x48" },
+      { url: "/icon-192.png?v=4", sizes: "192x192", type: "image/png" },
     ],
-    apple: "/apple-icon.png?v=3",
+    apple: [{ url: "/apple-icon.png?v=4", sizes: "180x180" }],
   },
   category: "technology",
 };
