@@ -100,10 +100,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico?v=2" },
-      { url: "/icon.png?v=2", type: "image/png" },
+      { url: "/favicon.ico?v=3" },
+      { url: "/icon.png?v=3", type: "image/png" },
     ],
-    apple: "/apple-icon.png?v=2",
+    apple: "/apple-icon.png?v=3",
   },
   category: "technology",
 };
