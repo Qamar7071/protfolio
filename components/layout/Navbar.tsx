@@ -63,7 +63,7 @@ export default function Navbar() {
       <nav className="container-custom flex h-16 items-center justify-between gap-4" aria-label="Main">
         <a href="#home" className="flex items-center gap-2.5 shrink-0" onClick={() => setOpen(false)}>
           <img
-            src="/icon-192.png?v=4"
+            src="/icon-192.png?v=5"
             alt=""
             width={32}
             height={32}
