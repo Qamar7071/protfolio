@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Serif, Space_Grotesk } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 
 import "./globals.css";
@@ -22,13 +22,6 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
 
 /* -------------------------------------------------------------------------- */
 /*  METADATA                                                                  */
@@ -116,8 +109,8 @@ export const metadata: Metadata = {
 /* -------------------------------------------------------------------------- */
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#05050a" },
-    { media: "(prefers-color-scheme: dark)", color: "#05050a" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090e" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -166,9 +159,9 @@ const jsonLd = {
   ],
 };
 
-/* Runs before first paint: play the page intro only on the home page, on
-   tablets and larger (phones go straight to content), on the first visit of a session, and never for people who prefer reduced motion. */
-const INTRO_SCRIPT = `try{if(location.pathname==="/"&&window.innerWidth>=768&&!sessionStorage.getItem("intro-seen")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.setAttribute("data-intro","on")}}catch(e){}`;
+/* Runs before first paint: apply the saved theme, or the system theme, so the
+   page never flashes the wrong colours. */
+const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}`;
 
 /* -------------------------------------------------------------------------- */
 /*  ROOT LAYOUT                                                               */
@@ -181,23 +174,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable}`}
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
 
-      <body className="min-h-screen bg-ink-950 text-white/90 font-sans antialiased">
+      <body className="min-h-screen bg-bg text-fg font-sans antialiased">
         {/* Skip-to-content for accessibility */}
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50
-                     focus:bg-secondary-300 focus:text-ink-950 focus:px-4 focus:py-2 focus:rounded-full"
+                     focus:bg-fg focus:text-bg focus:px-4 focus:py-2 focus:rounded-full"
         >
           Skip to main content
         </a>
@@ -216,19 +209,19 @@ export default function RootLayout({
           toastOptions={{
             duration: 4000,
             style: {
-              background: "#13141f",
-              color: "#ffffff",
-              border: "1px solid rgba(255,255,255,0.1)",
+              background: "rgb(var(--surface))",
+              color: "rgb(var(--fg))",
+              border: "1px solid rgb(var(--line))",
               borderRadius: "14px",
               padding: "12px 16px",
               fontSize: "14px",
               fontWeight: 500,
-              boxShadow: "0 20px 50px -12px rgba(0, 0, 0, 0.7)",
+              boxShadow: "0 16px 40px -12px rgba(16, 24, 40, 0.3)",
             },
             success: {
               iconTheme: {
-                primary: "#ffd166",
-                secondary: "#05050a",
+                primary: "#4f46e5",
+                secondary: "#ffffff",
               },
             },
             error: {

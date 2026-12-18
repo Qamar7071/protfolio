@@ -1,13 +1,9 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 
 import { FOOTER_LINKS, SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
-import { scrollToSection } from "@/lib/scroll";
 import SocialLinks from "@/components/ui/SocialLinks";
 import LocalTime from "@/components/fx/LocalTime";
-import Magnetic from "@/components/fx/Magnetic";
+import { Reveal } from "@/components/fx/Reveal";
 
 const SOURCE_URL = "https://github.com/Qamar7071/protfolio";
 
@@ -15,116 +11,105 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10">
-      <div className="container-custom pt-20 pb-12">
-        <div className="grid lg:grid-cols-12 gap-14">
-          {/* sign-off */}
-          <div className="lg:col-span-5">
-            <p className="font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em] leading-[1.05] text-white">
-              Have an idea?
-              <br />
-              <span className="accent text-gradient">Let&apos;s make it real.</span>
-            </p>
+    <footer className="border-t border-line">
+      {/* closing call to action */}
+      <div className="container-custom pt-16">
+        <Reveal className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-brand-2 px-6 py-12 sm:px-12 sm:py-16 text-center text-white">
+          <div aria-hidden="true" className="absolute inset-0 bg-grid opacity-20 [--fg:255_255_255]" />
+          <h2 className="relative text-3xl sm:text-4xl font-semibold tracking-tight">Have a project in mind?</h2>
+          <p className="relative mx-auto mt-3 max-w-xl text-white/85">
+            I&apos;m open to roles, internships and freelance work. Tell me what you need and I&apos;ll reply within
+            24 hours.
+          </p>
+          <div className="relative mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a href="#contact" className="btn w-full sm:w-auto bg-white text-indigo-700 hover:bg-white/90 !px-6 !py-3">
+              Start a conversation
+            </a>
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="link-underline mt-6 text-lg text-white/80 hover:text-white break-all"
+              className="btn w-full sm:w-auto border border-white/40 text-white hover:bg-white/10 !px-6 !py-3"
             >
-              {SITE_CONFIG.email}
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              Email me
             </a>
-            <div className="mt-8">
-              <SocialLinks size="sm" />
-            </div>
           </div>
+        </Reveal>
+      </div>
 
-          {/* link columns */}
-          <nav aria-label="Footer" className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-[1fr_1fr_1.3fr] gap-10">
-            <div>
-              <h2 className="eyebrow">Sections</h2>
-              <ul className="mt-5 space-y-2.5">
-                {FOOTER_LINKS.navigate.map((link) => (
-                  <li key={link.name}>
-                    <a href={link.href} className="link-underline text-sm text-white/60 hover:text-white transition-colors">
-                      {link.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <div className="container-custom py-14 grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="font-display text-xl font-semibold text-fg">{SITE_CONFIG.fullName}</p>
+          <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
+            {SITE_CONFIG.role} and Python developer. {SITE_CONFIG.tagline}
+          </p>
+          <div className="mt-5">
+            <SocialLinks size="sm" />
+          </div>
+        </div>
 
-            <div>
-              <h2 className="eyebrow">Profiles</h2>
-              <ul className="mt-5 space-y-2.5">
-                {FOOTER_LINKS.work.map((link) => {
-                  const external = link.href.startsWith("http");
-                  return (
-                    <li key={link.name}>
-                      <a
-                        href={link.href}
-                        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        {...(link.href.endsWith(".pdf") ? { download: SITE_CONFIG.resumeFileName } : {})}
-                        className="link-underline text-sm text-white/60 hover:text-white transition-colors"
-                      >
-                        {link.name}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            <div className="col-span-2 sm:col-span-1">
-              <h2 className="eyebrow">Contact</h2>
-              <ul className="mt-5 space-y-2.5 text-sm text-white/60">
-                <li>
-                  <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-white">
-                    WhatsApp {SITE_CONFIG.phoneDisplay}
+        <nav aria-label="Footer" className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
+          <div>
+            <h2 className="font-semibold text-fg">Sections</h2>
+            <ul className="mt-4 space-y-2.5">
+              {FOOTER_LINKS.navigate.map((l) => (
+                <li key={l.name}>
+                  <a href={l.href} className="text-muted hover:text-fg transition-colors">
+                    {l.name}
                   </a>
                 </li>
-                <li>{SITE_CONFIG.location}</li>
-                <li>
-                  Local time <LocalTime className="text-white" />
-                </li>
-              </ul>
-              <Magnetic className="mt-8">
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("#home")}
-                  className="group grid place-items-center w-16 h-16 rounded-full border border-white/15 text-white hover:bg-secondary-300 hover:text-ink-950 hover:border-secondary-300 transition-colors duration-300"
-                  aria-label="Back to top"
-                >
-                  <ArrowUp className="w-5 h-5 transition-transform duration-500 group-hover:-translate-y-1" aria-hidden="true" />
-                </button>
-              </Magnetic>
-            </div>
-          </nav>
-        </div>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="font-semibold text-fg">Profiles</h2>
+            <ul className="mt-4 space-y-2.5">
+              {FOOTER_LINKS.work.map((l) => {
+                const external = l.href.startsWith("http");
+                return (
+                  <li key={l.name}>
+                    <a
+                      href={l.href}
+                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      {...(l.href.endsWith(".pdf") ? { download: SITE_CONFIG.resumeFileName } : {})}
+                      className="text-muted hover:text-fg transition-colors"
+                    >
+                      {l.name}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <div className="col-span-2 sm:col-span-1">
+            <h2 className="font-semibold text-fg">Contact</h2>
+            <ul className="mt-4 space-y-2.5 text-muted">
+              <li>
+                <a href={`mailto:${SITE_CONFIG.email}`} className="break-all hover:text-fg">
+                  {SITE_CONFIG.email}
+                </a>
+              </li>
+              <li>
+                <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
+                  WhatsApp {SITE_CONFIG.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                {SITE_CONFIG.location} · <LocalTime />
+              </li>
+            </ul>
+          </div>
+        </nav>
       </div>
 
-      {/* giant name */}
-      <div aria-hidden="true" className="relative select-none pointer-events-none overflow-hidden">
-        <motion.p
-          initial={{ y: "45%", opacity: 0 }}
-          whileInView={{ y: "0%", opacity: 1 }}
-          viewport={{ once: true, margin: "0px 0px -5% 0px" }}
-          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display font-bold text-center whitespace-nowrap leading-[0.78] tracking-[-0.06em] text-[15.5vw] bg-gradient-to-b from-white/[0.22] to-white/[0.02] bg-clip-text text-transparent -mb-[1.2vw]"
-        >
-          Qamar Abbas
-        </motion.p>
-      </div>
-
-      <div className="border-t border-white/10">
-        <div className="container-custom py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/55 text-center sm:text-left">
+      <div className="border-t border-line">
+        <div className="container-custom py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
           <p>
-            © {year} {SITE_CONFIG.fullName}. Designed &amp; built in Islamabad.
+            © {year} {SITE_CONFIG.fullName}
           </p>
-          <p>
-            Next.js, Tailwind CSS, Framer Motion &amp; Lenis.{" "}
-            <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer" className="link-underline text-white/70 hover:text-white">
-              Source
-              <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-            </a>
-          </p>
+          <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-fg">
+            Built with Next.js, Tailwind CSS and Framer Motion
+            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>

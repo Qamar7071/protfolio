@@ -1,216 +1,151 @@
-import { ArrowUpRight, Bot, Brain, Download, GraduationCap, MapPin, Rocket } from "lucide-react";
+import Image from "next/image";
+import {
+  ArrowUpRight,
+  Bot,
+  Brain,
+  Database,
+  GraduationCap,
+  LayoutTemplate,
+  MapPin,
+  Network,
+  ScanEye,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react";
 
-import { ABOUT, CERTIFICATES, EDUCATION, PROJECTS, SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
-import BrandLogo from "@/components/ui/BrandLogo";
+import { ABOUT, CERTIFICATES, EDUCATION, SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
 import SectionHeader from "@/components/ui/SectionHeader";
-import ScrollWords from "@/components/fx/ScrollWords";
-import Counter from "@/components/fx/Counter";
-import Magnetic from "@/components/fx/Magnetic";
 import { Reveal } from "@/components/fx/Reveal";
 
-const KEY_POINT_ICONS = [Brain, Bot, Rocket, GraduationCap];
+const VERIFIED = CERTIFICATES.filter((c) => c.verifyUrl !== "#").length;
 
-/* Verified online certificates only (they have a real verify link), oldest first */
-const LEARNING_PATH = CERTIFICATES.filter((c) => c.verifyUrl !== "#")
-  .map((c) => ({ ...c, time: new Date(c.date).getTime() }))
-  .sort((a, b) => a.time - b.time);
-
-const LIVE_APPS = PROJECTS.filter((p) => p.liveUrl && (p.liveUrl as string) !== "#").length;
-
-const STATS = [
-  { value: PROJECTS.length, label: "Projects built and documented" },
-  { value: LIVE_APPS, label: "Live apps anyone can open" },
-  { value: LEARNING_PATH.length, label: "Verified Coursera certificates" },
-  { value: 8, label: "Specialist AI agents in Raahi" },
+const FEATURES = [
+  {
+    icon: Brain,
+    title: "Machine-learning models",
+    desc: "Regression, classification, ensembles and CNNs, trained, compared and evaluated honestly on held-out data.",
+  },
+  {
+    icon: Bot,
+    title: "AI agents & LLM apps",
+    desc: "Tool-using agents, multi-agent trip planners and scoped chatbots that answer in English, Urdu and Roman Urdu.",
+  },
+  {
+    icon: ScanEye,
+    title: "Computer vision",
+    desc: "Live-camera plant-disease detection with Grad-CAM heatmaps and confidence that says when it isn't sure.",
+  },
+  {
+    icon: LayoutTemplate,
+    title: "Full-stack web",
+    desc: "Flask APIs, React and Firebase apps with owner dashboards, deployed on Vercel and Render.",
+  },
+  {
+    icon: Database,
+    title: "Data & SQL",
+    desc: "Cleaning, exploring and charting data with Pandas, NumPy and SQL, written up so others can follow it.",
+  },
+  {
+    icon: Network,
+    title: "Knowledge graphs",
+    desc: "OWL ontologies built in Protégé, checked with a reasoner and drawn as interactive relationship graphs.",
+  },
 ];
 
 /* -------------------------------------------------------------------------- */
-/*  ABOUT                                                                     */
+/*  ABOUT — intro card + "at a glance" card, then six capability cards.       */
 /* -------------------------------------------------------------------------- */
 export default function About() {
   return (
-    <section id="about" className="relative section-padding overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="absolute top-40 -right-40 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.14),transparent_65%)] pointer-events-none"
-      />
-
-      <div className="container-custom relative">
+    <section id="about" className="section">
+      <div className="container-custom">
         <SectionHeader
-          index="01"
-          label="About"
-          title="About *me*"
-          description="How I got into machine learning, what I've been certified in, and how I work."
+          eyebrow="About me"
+          title="From datasets to"
+          highlight="apps people use"
+          description="I learn by building: every course I finish turns into a project that runs online."
         />
 
-        <div className="grid lg:grid-cols-12 gap-14 lg:gap-16">
-          {/* ============ STORY ============ */}
-          <div className="lg:col-span-7 xl:col-span-8">
-            <ScrollWords
-              text={ABOUT.intro}
-              className="font-display font-medium text-white text-[clamp(1.6rem,3.4vw,2.9rem)] leading-[1.18] tracking-[-0.025em]"
-            />
-
-            <div className="mt-12 space-y-5 text-white/60 leading-[1.8] max-w-[64ch]">
-              {ABOUT.paragraphs.map((p, i) => (
-                <Reveal key={p.slice(0, 24)} delay={i * 0.08}>
-                  <p>{p}</p>
-                </Reveal>
-              ))}
-            </div>
-
-            <Reveal className="mt-12 flex flex-wrap gap-3">
-              <Magnetic>
-                <a href="#contact" className="btn-light">
-                  Start a project
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </a>
-              </Magnetic>
-              <Magnetic>
-                <a href={SITE_CONFIG.resumeUrl} download={SITE_CONFIG.resumeFileName} className="btn-secondary">
-                  <Download className="w-4 h-4" aria-hidden="true" />
-                  Download résumé
-                </a>
-              </Magnetic>
-            </Reveal>
-          </div>
-
-          {/* ============ SIDEBAR ============ */}
-          <aside className="lg:col-span-5 xl:col-span-4 space-y-5">
-            <Reveal className="spotlight card-dark p-6 sm:p-7">
-              <h3 className="eyebrow">Profile</h3>
-              <ul className="mt-5 divide-y divide-white/10">
-                <ProfileRow
-                  media={<BrandLogo name={EDUCATION.logo} size={36} />}
-                  title={EDUCATION.degree}
-                  subtitle={EDUCATION.school}
-                  meta={`${EDUCATION.period.replace("—", "–")}, ${EDUCATION.grade}`}
-                />
-                <ProfileRow
-                  media={<BrandLogo name="Fiverr" size={26} square />}
-                  title="Freelance developer"
-                  subtitle="Python, machine learning and prompt engineering"
-                  href={SOCIAL_LINKS.fiverr}
-                  linkLabel="Fiverr profile"
-                />
-                <ProfileRow
-                  media={<MapPin className="w-5 h-5 text-primary-600" aria-hidden="true" />}
-                  title={SITE_CONFIG.location}
-                  subtitle="Open to remote work with clients anywhere"
-                />
-              </ul>
-            </Reveal>
-
-            <Reveal delay={0.1} className="spotlight card-dark p-6 sm:p-7">
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="eyebrow">Learning path</h3>
-                <span className="text-xs text-white/55">{LEARNING_PATH.length} verified</span>
+        <div className="grid gap-5 lg:grid-cols-3">
+          {/* intro */}
+          <Reveal className="card p-6 sm:p-8 lg:col-span-2">
+            <div className="flex flex-col sm:flex-row gap-6">
+              <Image
+                src="/qamar.webp"
+                alt={`Portrait of ${SITE_CONFIG.fullName}`}
+                width={160}
+                height={160}
+                className="h-28 w-28 sm:h-36 sm:w-36 shrink-0 rounded-2xl object-cover ring-1 ring-line"
+              />
+              <div className="min-w-0">
+                <p className="text-lg sm:text-xl font-medium leading-relaxed text-fg">{ABOUT.intro}</p>
+                <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-muted">
+                  {ABOUT.paragraphs.slice(1).map((p) => (
+                    <p key={p.slice(0, 24)}>{p}</p>
+                  ))}
+                </div>
               </div>
+            </div>
+          </Reveal>
 
-              <ol className="mt-6 relative space-y-6 before:absolute before:left-[1.4rem] before:top-2 before:bottom-2 before:w-px before:bg-white/10">
-                {LEARNING_PATH.map((c) => (
-                  <li key={c.id} className="relative flex gap-4">
-                    <div className="relative z-10 w-11 h-11 rounded-xl bg-white flex items-center justify-center shrink-0 ring-4 ring-ink-900">
-                      <BrandLogo name={c.provider} size={26} square />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-white leading-snug">{c.title}</p>
-                      <p className="mt-1 text-xs text-white/55">
-                        {c.provider}, {c.date}
-                      </p>
-                      <a
-                        href={c.verifyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="link-underline mt-1.5 text-xs font-semibold text-secondary-300"
-                      >
-                        Verify certificate
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </a>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </Reveal>
-          </aside>
+          {/* at a glance */}
+          <Reveal delay={0.08} className="card p-6 sm:p-8 flex flex-col">
+            <h3 className="text-sm font-semibold text-muted">At a glance</h3>
+            <ul className="mt-5 space-y-4 text-sm">
+              <Fact icon={GraduationCap} label={EDUCATION.degree} value={`${EDUCATION.school}, ${EDUCATION.grade}`} />
+              <Fact icon={Sparkles} label={`${VERIFIED} verified certificates`} value="IBM, DeepLearning.AI, Michigan, Microsoft and more" />
+              <Fact icon={MapPin} label={SITE_CONFIG.location} value="Remote work with clients anywhere" />
+            </ul>
+            <div className="mt-auto pt-6 flex flex-wrap gap-2">
+              <a href="#contact" className="btn-primary">
+                Start a project
+              </a>
+              <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                GitHub
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </Reveal>
         </div>
 
-        {/* ============ STATS ============ */}
-        <div className="mt-24 grid grid-cols-2 lg:grid-cols-4 border-t border-white/10">
-          {STATS.map((s, i) => (
-            <Reveal
-              key={s.label}
-              delay={i * 0.08}
-              className="py-8 lg:py-12 pr-4 lg:pl-8 lg:first:pl-0 border-b border-white/10 lg:border-b-0 lg:border-l lg:first:border-l-0 even:pl-4 lg:even:pl-8"
-            >
-              <Counter
-                to={s.value}
-                className="block font-display font-bold tracking-[-0.05em] text-white text-6xl sm:text-7xl lg:text-8xl leading-none"
-              />
-              <p className="mt-3 text-sm text-white/50 max-w-[22ch]">{s.label}</p>
+        {/* capabilities */}
+        <h3 className="mt-16 mb-6 text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted">
+          What I build
+        </h3>
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((f, i) => (
+            <Reveal as="li" key={f.title} delay={(i % 3) * 0.06} className="card card-hover p-6">
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-brand/15 to-brand-2/15 text-brand ring-1 ring-brand/20">
+                <f.icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h4 className="mt-5 text-lg font-semibold text-fg">{f.title}</h4>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{f.desc}</p>
             </Reveal>
           ))}
-        </div>
-
-        {/* ============ KEY POINTS ============ */}
-        <ul className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {ABOUT.keyPoints.map((kp, i) => {
-            const Icon = KEY_POINT_ICONS[i] ?? Brain;
-            return (
-              <Reveal as="li" key={kp.title} delay={i * 0.08} className="spotlight card-dark p-6 lg:p-7 flex flex-col">
-                <div className="flex items-center justify-between">
-                  <span className="grid place-items-center w-12 h-12 rounded-2xl bg-primary-500/15 text-primary-300 border border-primary-400/20">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
-                  </span>
-                  <span className="font-display text-sm text-white/55">0{i + 1}</span>
-                </div>
-                <h3 className="mt-8 font-display text-xl font-semibold text-white">{kp.title}</h3>
-                <p className="mt-2 text-sm text-white/55 leading-relaxed">
-                  {kp.desc.replace("{count}", String(LEARNING_PATH.length))}
-                </p>
-              </Reveal>
-            );
-          })}
         </ul>
       </div>
     </section>
   );
 }
 
-function ProfileRow({
-  media,
-  title,
-  subtitle,
-  meta,
-  href,
-  linkLabel,
+function Fact({
+  icon: Icon,
+  label,
+  value,
 }: {
-  media: React.ReactNode;
-  title: string;
-  subtitle: string;
-  meta?: string;
-  href?: string;
-  linkLabel?: string;
+  icon: LucideIcon;
+  label: string;
+  value: string;
 }) {
   return (
-    <li className="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
-      <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shrink-0">{media}</div>
-      <div className="min-w-0 flex-1">
-        <p className="font-semibold text-white leading-snug">{title}</p>
-        <p className="text-sm text-white/50 leading-snug">{subtitle}</p>
-        {meta && <p className="mt-0.5 text-sm text-white/50">{meta}</p>}
-      </div>
-      {href && (
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={linkLabel ?? title}
-          className="w-9 h-9 rounded-full grid place-items-center text-white/50 border border-white/10 hover:text-ink-950 hover:bg-secondary-300 hover:border-secondary-300 transition-colors shrink-0"
-        >
-          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-        </a>
-      )}
+    <li className="flex gap-3">
+      <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-subtle text-brand">
+        <Icon className="h-4 w-4" aria-hidden="true" />
+      </span>
+      <span>
+        <span className="block font-medium text-fg">{label}</span>
+        <span className="block text-muted">{value}</span>
+      </span>
     </li>
   );
 }

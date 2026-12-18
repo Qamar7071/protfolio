@@ -13,21 +13,18 @@ Personal portfolio of **Qamar Abbas**, an AI/ML engineer and Python developer in
 
 ## Stack
 
-Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motion · Lenis (smooth scroll) · deployed on Vercel.
+Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motion · deployed on Vercel.
 
-### Motion & interaction
+### Design
 
-Dark, editorial design with award-site style motion, all of it switched off or simplified for people who prefer reduced motion:
+A product-landing-page layout with a light and a dark theme (follows the system setting, with a toggle in the navbar that is remembered):
 
-- Preloader with a 0 → 100 counter and a curtain reveal
-- Inertia smooth scrolling (Lenis) and a reading-progress bar
-- Custom cursor that grows over links and turns into a "View / Open" disc over projects
-- Hero with an interactive neural-network canvas, masked letter reveals, a text-scramble line, a 3D-tilt portrait and magnetic buttons
-- Crossed marquee tapes that speed up and flip direction with the scroll
-- Scroll-linked word highlighting, split-word section titles and count-up stats
-- Projects pinned in a horizontal-scroll gallery on desktop (stacked list on phones)
-- Service rows that fill with colour on hover, with a preview of related work following the mouse
-- Timeline rail that draws itself as you scroll
+- Centered hero with the strongest project shown in a browser window, and live counters
+- "Verified courses from" logo strip, an About bento and "What I build" capability cards
+- Project grid with category filters, "show all" and a details dialog (dataset, method, results)
+- Skills, experience timeline, certificate grid, service cards, FAQ accordion and a contact form that opens WhatsApp
+- Subtle fade-in animations only; all of them respect "reduce motion"
+- Colours are CSS variables in `app/globals.css` (`--bg`, `--surface`, `--fg`, `--muted`, `--brand` …), exposed to Tailwind as `bg-bg`, `text-fg`, `border-line` and so on
 
 ## Run locally
 
@@ -46,7 +43,7 @@ npm run build && npm run start
 | `lib/logos.ts` | Name → logo map for tool and organisation logos in `public/logos` |
 | `app/resume/` | The printable resume page |
 | `components/sections/` | One component per section of the home page |
-| `components/fx/` | Motion building blocks: smooth scroll, cursor, reveals, marquee, neural canvas, tilt, magnetic |
+| `components/fx/` | Small motion helpers: fade-in reveal, counters, local time |
 | `public/projects`, `public/certificates` | Screenshots and certificates (WebP) |
 
 ## Updating the resume PDF

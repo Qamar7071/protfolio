@@ -83,7 +83,7 @@ const SOCIALS: SocialItem[] = [
     name: "GitHub",
     href: SOCIAL_LINKS.github,
     Icon: GitHubIcon,
-    brand: "#ffffff",
+    brand: "rgb(var(--fg))",
   },
   {
     name: "LinkedIn",
@@ -134,14 +134,14 @@ export default function SocialLinks({
           title={name}
           className={cn(
             "group inline-flex items-center justify-center rounded-xl",
-            "bg-white/[0.04] border border-white/10 text-white/60 backdrop-blur-md",
-            "transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.08]",
+            "bg-surface border border-line text-muted",
+            "transition-all duration-200 hover:-translate-y-0.5 hover:bg-subtle",
             boxSize,
           )}
-          style={{ ["--brand" as string]: brand }}
+          style={{ ["--social" as string]: brand }}
         >
           <span
-            className="flex items-center justify-center transition-colors duration-200 group-hover:text-[var(--brand)]"
+            className="flex items-center justify-center transition-colors duration-200 group-hover:text-[var(--social)]"
           >
             <Icon className={cn(iconSize, iconClassName)} />
           </span>

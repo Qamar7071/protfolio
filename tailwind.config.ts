@@ -52,7 +52,18 @@ const config: Config = {
           900: "#7a340e",
           950: "#461902",
         },
-        // Near-black surfaces for the dark theme
+        // Theme tokens (light + dark), defined as CSS variables in globals.css
+        bg: "rgb(var(--bg) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        subtle: "rgb(var(--subtle) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        fg: "rgb(var(--fg) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        brand: {
+          DEFAULT: "rgb(var(--brand) / <alpha-value>)",
+          2: "rgb(var(--brand-2) / <alpha-value>)",
+        },
+        // Near-black surfaces (legacy)
         ink: {
           DEFAULT: "#07070d",
           950: "#05050a",
@@ -105,7 +116,7 @@ const config: Config = {
       },
       animation: {
         "fade-in": "fadeIn 0.6s ease-out forwards",
-        "fade-in-up": "fadeInUp 0.7s ease-out forwards",
+        "fade-in-up": "fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both",
         "slide-in-left": "slideInLeft 0.7s ease-out forwards",
         "slide-in-right": "slideInRight 0.7s ease-out forwards",
         marquee: "marquee 40s linear infinite",

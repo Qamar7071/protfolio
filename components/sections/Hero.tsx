@@ -1,261 +1,150 @@
-"use client";
-
-import { useRef } from "react";
+/* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownRight, FileText, Sparkle } from "lucide-react";
+import { ArrowRight, Download, Sparkles } from "lucide-react";
 
-import { ROTATING_TITLES, SITE_CONFIG } from "@/lib/constants";
-import { scrollToSection } from "@/lib/scroll";
-import { useIntroDone } from "@/components/ui/IntroProvider";
-import AnimatedText from "@/components/ui/AnimatedText";
-import BrandLogo from "@/components/ui/BrandLogo";
-import SocialLinks from "@/components/ui/SocialLinks";
-import NeuralCanvas from "@/components/fx/NeuralCanvas";
-import Magnetic from "@/components/fx/Magnetic";
-import Scramble from "@/components/fx/Scramble";
-import LocalTime from "@/components/fx/LocalTime";
-import TiltCard from "@/components/fx/TiltCard";
-import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
+import { CERTIFICATES, EDUCATION, PROJECTS, SITE_CONFIG } from "@/lib/constants";
+import Counter from "@/components/fx/Counter";
 
-const MASK: [number, number, number, number] = [0.76, 0, 0.24, 1];
-const OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const LIVE = PROJECTS.filter((p) => p.liveUrl && (p.liveUrl as string) !== "#").length;
+const VERIFIED = CERTIFICATES.filter((c) => c.verifyUrl !== "#").length;
 
-/* Tool badges floating around the portrait */
-const ORBIT = [
-  { name: "Python", pos: "top-[10%] -left-5 sm:-left-10", float: "0s" },
-  { name: "TensorFlow", pos: "top-[42%] -right-4 sm:-right-6 xl:-right-10", float: "-2s" },
-  { name: "scikit-learn", pos: "bottom-[18%] -left-6 sm:-left-12", float: "-4s" },
-  { name: "OpenAI API", label: "OpenAI", pos: "-bottom-4 right-[12%]", float: "-1s" },
-] as const;
+const STATS = [
+  { value: PROJECTS.length, label: "Projects built" },
+  { value: LIVE, label: "Live apps you can open" },
+  { value: VERIFIED, label: "Verified certificates" },
+  { value: 3.5, decimals: 1, label: "CGPA, BS Artificial Intelligence" },
+];
 
 /* -------------------------------------------------------------------------- */
-/*  HERO                                                                      */
+/*  HERO — product-page style: badge, big headline, two actions, and the      */
+/*  strongest project shown in a browser window.                              */
 /* -------------------------------------------------------------------------- */
 export default function Hero() {
-  const intro = useIntroDone();
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotionSafe();
-
-  // parallax while the hero scrolls away
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const textY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 220]);
-  const photoY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -90]);
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-
-  const appear = (delay: number) => ({
-    initial: { opacity: 0, y: 28 },
-    animate: intro ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 },
-    transition: { duration: 1, ease: OUT, delay },
-  });
-
   return (
-    <section id="home" ref={ref} className="relative isolate min-h-[100svh] flex flex-col overflow-hidden">
-      {/* ============================== BACKGROUND ============================== */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="absolute -top-[35%] left-1/2 -translate-x-1/2 w-[150vw] h-[95vh] bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.30),transparent_62%)]" />
-        <div className="absolute top-[18%] -left-[12%] w-[55vw] h-[55vw] rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.20),transparent_62%)] animate-aurora" />
-        <div className="absolute -bottom-[15%] -right-[12%] w-[50vw] h-[50vw] rounded-full bg-[radial-gradient(circle,rgba(255,209,102,0.11),transparent_62%)] animate-aurora [animation-delay:-7s]" />
-        <div className="absolute inset-0 bg-grid-dark [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,#000_30%,transparent_100%)]" />
-        <motion.div
-          className="absolute inset-0"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: intro ? 1 : 0 }}
-          transition={{ duration: 2.2, delay: 0.5 }}
-        >
-          <NeuralCanvas className="w-full h-full" />
-        </motion.div>
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-ink-950" />
+    <section id="home" className="relative overflow-hidden">
+      {/* background: soft grid + brand glow */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-grid mask-fade" />
+        <div className="absolute left-1/2 top-[-12rem] h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-brand/25 via-brand-2/20 to-brand/10 blur-3xl opacity-70 dark:opacity-40" />
       </div>
 
-      {/* ============================== CONTENT ============================== */}
-      <motion.div
-        style={{ y: textY, opacity: fade }}
-        className="container-custom w-full flex-1 flex flex-col justify-center pt-24 sm:pt-28 pb-10"
-      >
-        {/* meta row */}
-        <motion.div {...appear(0.15)} className="m-instant flex flex-wrap items-center justify-between gap-3 mb-8 lg:mb-10">
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur-md pl-3 pr-4 py-1.5 text-xs sm:text-sm text-white/80">
+      <div className="container-custom pt-14 pb-16 md:pt-24 md:pb-24 text-center">
+        <div className="animate-fade-in-up">
+          <a href="#contact" className="pill hover:text-fg transition-colors">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 animate-ping" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            {SITE_CONFIG.availability}
+            <span className="sm:hidden">Open to roles &amp; freelance</span>
+            <span className="hidden sm:inline">{SITE_CONFIG.availability}</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="animate-fade-in-up" style={{ animationDelay: "0.05s" }}>
+          <h1 className="mx-auto mt-7 max-w-4xl text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl font-semibold tracking-[-0.045em] text-fg">
+            AI/ML engineer building <span className="text-gradient">real, deployed</span> AI products
+          </h1>
+        </div>
+
+        <div className="animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
+          <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-muted">
+            I&apos;m {SITE_CONFIG.fullName}, a BS Artificial Intelligence student in {SITE_CONFIG.location}. I train,
+            evaluate and ship machine-learning apps, AI agents and full-stack websites that people can open and use
+            today.
+          </p>
+        </div>
+
+        <div style={{ animationDelay: "0.15s" }} className="animate-fade-in-up mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="#projects" className="btn-primary w-full sm:w-auto !px-6 !py-3 text-[15px]">
+            View my work
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href={SITE_CONFIG.resumeUrl}
+            download={SITE_CONFIG.resumeFileName}
+            className="btn-secondary w-full sm:w-auto !px-6 !py-3 text-[15px]"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Download résumé
+          </a>
+        </div>
+
+        <div style={{ animationDelay: "0.2s" }} className="animate-fade-in-up mt-8 flex items-center justify-center gap-3 text-sm text-muted">
+          <Image
+            src="/qamar.webp"
+            alt=""
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-full object-cover ring-2 ring-bg"
+          />
+          <span>
+            <span className="font-medium text-fg">{EDUCATION.school}</span> · {EDUCATION.grade}
           </span>
-          <span className="hidden sm:inline-flex eyebrow">
-            Islamabad, PK <span className="h-px w-6 bg-white/25" aria-hidden="true" /> <LocalTime />
-          </span>
-        </motion.div>
+        </div>
 
-        <div className="grid lg:grid-cols-12 gap-14 lg:gap-8 items-center">
-          {/* ---------- name + intro ---------- */}
-          <div className="lg:col-span-7 xl:col-span-8">
-            <h1 className="m-instant-deep font-display font-bold tracking-[-0.055em] leading-[0.86] text-[clamp(4.25rem,19vw,9rem)] lg:text-[clamp(6.5rem,11vw,10.5rem)]">
-              <span className="sr-only">
-                {SITE_CONFIG.fullName}, {SITE_CONFIG.title}
+        {/* product shot */}
+        <div style={{ animationDelay: "0.25s" }} className="animate-fade-in-up relative mx-auto mt-14 md:mt-20 max-w-5xl">
+          <div
+            aria-hidden="true"
+            className="absolute -inset-x-6 -bottom-10 top-10 -z-10 rounded-[2.5rem] bg-gradient-to-r from-brand/30 to-brand-2/30 blur-3xl opacity-50 dark:opacity-30"
+          />
+          <div className="card overflow-hidden p-1.5 sm:p-2 shadow-[0_30px_80px_-30px_rgba(16,24,40,0.45)]">
+            <div className="flex items-center gap-2 px-3 py-2.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+              <span className="mx-auto hidden sm:flex items-center gap-2 rounded-md bg-subtle px-3 py-1 text-xs text-muted">
+                cropdoc-gb.vercel.app
               </span>
-              <span aria-hidden="true" className="block text-white">
-                <AnimatedText text="Qamar" variant="slide" play={intro} delay={0.25} stagger={0.06} wave={false} />
-              </span>
-              <span aria-hidden="true" className="block">
-                <span className="text-outline">
-                  <AnimatedText text="Abbas" variant="slide" play={intro} delay={0.45} stagger={0.06} wave={false} />
-                </span>
-                <motion.span
-                  className="inline-block text-secondary-300"
-                  initial={{ y: "-140%", opacity: 0 }}
-                  animate={intro ? { y: "0%", opacity: 1 } : { y: "-140%", opacity: 0 }}
-                  transition={{ type: "spring", stiffness: 260, damping: 9, delay: 1.15 }}
-                >
-                  .
-                </motion.span>
-              </span>
-            </h1>
-
-            <motion.div {...appear(1)} className="m-instant mt-8 lg:mt-9 max-w-2xl">
-              <p className="font-display text-xl sm:text-2xl lg:text-[1.75rem] text-white leading-snug tracking-tight">
-                AI/ML Engineer <span className="accent text-gradient text-[1.15em] px-0.5">&amp;</span> Python Developer
-              </p>
-              <p className="mt-3 text-white/60 text-base sm:text-lg leading-relaxed max-w-[48ch]">
-                {SITE_CONFIG.tagline}
-              </p>
-              <p className="mt-4 font-mono text-sm text-white/55" aria-live="off">
-                <span className="text-primary-300">&gt;</span> focused_on:{" "}
-                <Scramble words={ROTATING_TITLES} play={intro} className="text-secondary-300" />
-                <span className="inline-block w-2 h-4 -mb-0.5 ml-1 bg-secondary-300/80 animate-pulse" aria-hidden="true" />
-              </p>
-            </motion.div>
-
-            <motion.div {...appear(1.2)} className="m-instant mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-              <Magnetic>
-                <a
-                  href="#projects"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection("#projects");
-                  }}
-                  className="btn-light text-base !px-7 !py-4"
-                >
-                  View my work
-                  <ArrowDownRight className="w-5 h-5" aria-hidden="true" />
-                </a>
-              </Magnetic>
-              <Magnetic>
-                <a href={SITE_CONFIG.resumePage} className="btn-secondary text-base !px-7 !py-4">
-                  <FileText className="w-5 h-5" aria-hidden="true" />
-                  Resume
-                </a>
-              </Magnetic>
-            </motion.div>
+              <span className="w-12 hidden sm:block" />
+            </div>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-line">
+              <Image
+                src="/projects/cropdoc-gb.webp"
+                alt="CropDoc GB live scan naming potato early blight with 90% confidence and a heatmap"
+                fill
+                priority
+                sizes="(min-width: 1024px) 1000px, 100vw"
+                className="object-cover object-top"
+              />
+            </div>
           </div>
 
-          {/* ---------- portrait ---------- */}
-          <motion.div style={{ y: photoY }} className="lg:col-span-5 xl:col-span-4">
-            <div className="relative mx-auto w-[min(76vw,340px)] lg:w-full lg:max-w-[390px]">
-              <TiltCard max={6} className="rounded-[2rem]" data-cursor="view" data-cursor-label="Hi!">
-                <motion.div
-                  className="m-instant relative aspect-[4/5] rounded-[2rem] overflow-hidden border border-white/10 bg-ink-800"
-                  initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
-                  animate={intro ? { clipPath: "inset(0% 0% 0% 0%)" } : { clipPath: "inset(100% 0% 0% 0%)" }}
-                  transition={{ duration: 1.4, ease: MASK, delay: 0.55 }}
-                >
-                  <motion.div
-                    className="m-instant absolute inset-0"
-                    initial={{ scale: 1.35 }}
-                    animate={intro ? { scale: 1 } : { scale: 1.35 }}
-                    transition={{ duration: 2, ease: OUT, delay: 0.55 }}
-                  >
-                    <Image
-                      src="/avatar-portrait.webp"
-                      alt={`${SITE_CONFIG.fullName}, ${SITE_CONFIG.title}`}
-                      fill
-                      priority
-                      quality={80}
-                      sizes="(min-width: 1024px) 390px, 76vw"
-                      className="object-cover object-center"
-                    />
-                  </motion.div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/10 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                    <p className="text-[11px] uppercase tracking-[0.25em] text-white/55">Currently</p>
-                    <p className="mt-1 font-display font-semibold text-white text-lg leading-tight">
-                      BS Artificial Intelligence
-                    </p>
-                    <p className="text-sm text-white/60">Shifa Tameer-e-Millat University</p>
-                  </div>
-                </motion.div>
-              </TiltCard>
-
-              {/* floating tool badges */}
-              {ORBIT.map((o, i) => (
-                <motion.div
-                  key={o.name}
-                  className={`m-instant absolute z-10 ${o.pos}`}
-                  initial={{ opacity: 0, scale: 0.4 }}
-                  animate={intro ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.4 }}
-                  transition={{ type: "spring", stiffness: 240, damping: 16, delay: 1.5 + i * 0.12 }}
-                >
-                  <div className="animate-float" style={{ animationDelay: o.float }}>
-                    <span className="flex items-center gap-2 rounded-2xl border border-white/15 bg-ink-900/80 backdrop-blur-md pl-1.5 pr-3 py-1.5 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.7)]">
-                      <span className="grid place-items-center w-8 h-8 rounded-xl bg-white">
-                        <BrandLogo name={o.name} size={20} square />
-                      </span>
-                      <span className="text-xs font-semibold text-white/90">{"label" in o ? o.label : o.name}</span>
-                    </span>
-                  </div>
-                </motion.div>
-              ))}
-
-              {/* rotating badge */}
-              <motion.div
-                aria-hidden="true"
-                className="m-instant absolute -top-12 -right-4 sm:-right-8 xl:-right-12 z-10 w-28 h-28 sm:w-32 sm:h-32"
-                initial={{ opacity: 0, rotate: -90, scale: 0.6 }}
-                animate={intro ? { opacity: 1, rotate: 0, scale: 1 } : { opacity: 0, rotate: -90, scale: 0.6 }}
-                transition={{ duration: 1.2, ease: OUT, delay: 1.3 }}
-              >
-                <span className="absolute inset-0 rounded-full bg-ink-950/75 backdrop-blur-md border border-white/10" />
-                <svg viewBox="0 0 120 120" className="relative w-full h-full animate-spin-slower">
-                  <defs>
-                    <path id="hero-badge-path" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" />
-                  </defs>
-                  <text fill="rgba(255,255,255,0.85)" style={{ fontSize: 10, fontWeight: 600, letterSpacing: 2 }}>
-                    <textPath href="#hero-badge-path" textLength="280" lengthAdjust="spacing">
-                      OPEN TO WORK • AI/ML ENGINEER •
-                    </textPath>
-                  </text>
-                </svg>
-                <span className="absolute inset-0 m-auto grid place-items-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-secondary-300 text-ink-950">
-                  <Sparkle className="w-5 h-5 fill-current" />
-                </span>
-              </motion.div>
-            </div>
-          </motion.div>
+          {/* floating facts */}
+          <div className="card absolute -left-4 lg:-left-12 top-1/3 hidden md:block p-4 text-left w-56 shadow-xl">
+            <p className="text-xs font-medium text-muted">Real-world accuracy</p>
+            <p className="mt-1 text-2xl font-semibold text-fg">68.1%</p>
+            <p className="mt-1 text-xs text-muted">up from 23.4% with lab photos only</p>
+          </div>
+          <div className="card absolute -right-4 lg:-right-10 bottom-10 hidden md:flex items-center gap-3 p-3 pr-4 text-left shadow-xl">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-r from-brand to-brand-2 text-white">
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <span>
+              <span className="block text-sm font-semibold text-fg">CropDoc GB</span>
+              <span className="block text-xs text-muted">AI plant-disease scanner</span>
+            </span>
+          </div>
         </div>
-      </motion.div>
 
-      {/* ============================== BOTTOM ROW ============================== */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: intro ? 1 : 0 }}
-        transition={{ duration: 1, delay: 1.7 }}
-        className="relative container-custom w-full pb-8 flex items-end justify-between gap-6"
-      >
-        <SocialLinks size="sm" />
-        <a
-          href="#about"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToSection("#about");
-          }}
-          className="hidden sm:flex absolute left-1/2 -translate-x-1/2 bottom-8 flex-col items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors"
-        >
-          Scroll
-          <span className="relative block w-px h-14 bg-white/15 overflow-hidden" aria-hidden="true">
-            <span className="absolute inset-0 bg-secondary-300 animate-scroll-line" />
-          </span>
-        </a>
-      </motion.div>
+        {/* stats */}
+        <dl className="mx-auto mt-16 md:mt-20 grid max-w-4xl grid-cols-2 md:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-line bg-line">
+          {STATS.map((s) => (
+            <div key={s.label} className="bg-surface px-4 py-6 text-center">
+              <dt className="sr-only">{s.label}</dt>
+              <dd>
+                <Counter
+                  to={s.value}
+                  decimals={s.decimals ?? 0}
+                  className="block font-display text-3xl sm:text-4xl font-semibold tracking-tight text-fg"
+                />
+                <span className="mt-1 block text-xs sm:text-sm text-muted">{s.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }

@@ -42,11 +42,11 @@ export const SOCIAL_LINKS = {
 export const NAV_LINKS = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
-  { name: "Certifications", href: "#certifications" },
-  { name: "Services", href: "#services" },
+  { name: "Skills", href: "#skills" },
   { name: "Experience", href: "#experience" },
+  { name: "Certificates", href: "#certifications" },
+  { name: "Services", href: "#services" },
   { name: "Contact", href: "#contact" },
 ] as const;
 

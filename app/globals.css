@@ -3,416 +3,201 @@
 @tailwind utilities;
 
 /* =========================================================
-   BASE LAYER — dark theme
+   THEME TOKENS — light by default, dark when <html class="dark">
+   (set before first paint by the script in app/layout.tsx)
    ========================================================= */
 @layer base {
+  :root {
+    --bg: 255 255 255;
+    --surface: 255 255 255;
+    --subtle: 246 247 251;
+    --line: 228 230 238;
+    --fg: 12 13 22;
+    --muted: 88 94 112;
+    --brand: 79 70 229;
+    --brand-2: 147 51 234;
+    color-scheme: light;
+  }
+
+  /* pages that must stay light (the printable resume) */
+  .theme-light {
+    --bg: 255 255 255;
+    --surface: 255 255 255;
+    --subtle: 246 247 251;
+    --line: 228 230 238;
+    --fg: 12 13 22;
+    --muted: 88 94 112;
+    --brand: 79 70 229;
+    --brand-2: 147 51 234;
+  }
+
+  .dark {
+    --bg: 9 9 14;
+    --surface: 17 18 27;
+    --subtle: 22 23 34;
+    --line: 39 41 58;
+    --fg: 243 244 248;
+    --muted: 163 166 184;
+    --brand: 129 140 248;
+    --brand-2: 192 132 252;
+    color-scheme: dark;
+  }
+
   * {
-    @apply border-white/10;
+    @apply border-line;
   }
 
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-padding-top: 5rem;
-    background-color: #05050a;
-    color-scheme: dark;
-  }
-
-  /* native smooth scrolling only when Lenis is not driving the scroll */
-  html:not(.lenis) {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    @apply bg-ink-950 text-white/90 font-sans antialiased overflow-x-hidden;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    @apply bg-bg text-fg font-sans antialiased overflow-x-hidden;
+    font-feature-settings: "rlig" 1, "calt" 1, "cv11" 1;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-bold tracking-tight;
+    @apply font-display font-semibold tracking-tight;
   }
 
   ::selection {
-    background: #ffd166;
-    color: #05050a;
+    @apply bg-brand/20 text-fg;
   }
 
   :focus-visible {
-    outline: 2px solid #ffd166;
+    outline: 2px solid rgb(var(--brand));
     outline-offset: 3px;
   }
 }
 
 /* =========================================================
-   LENIS (smooth scroll) — from lenis/dist/lenis.css
-   ========================================================= */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis:not(.lenis-autoToggle).lenis-stopped {
-  overflow: clip;
-}
-.lenis [data-lenis-prevent],
-.lenis [data-lenis-prevent-wheel],
-.lenis [data-lenis-prevent-touch] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
-}
-
-/* =========================================================
-   COMPONENT LAYER
+   COMPONENTS
    ========================================================= */
 @layer components {
   .container-custom {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply max-w-6xl mx-auto px-5 sm:px-6 lg:px-8;
   }
-  .section-padding {
-    @apply py-20 md:py-28 lg:py-32;
-  }
-
-  /* ---- Buttons: pill + colour fill that sweeps up on hover ---- */
-  .btn-fill,
-  .btn-primary,
-  .btn-light,
-  .btn-secondary,
-  .btn-outline {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-  }
-  .btn-fill::before,
-  .btn-primary::before,
-  .btn-light::before,
-  .btn-secondary::before,
-  .btn-outline::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    z-index: -1;
-    border-radius: inherit;
-    background: #ffd166;
-    transform: translateY(101%);
-    transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
-  }
-  .btn-fill:hover::before,
-  .btn-primary:hover::before,
-  .btn-light:hover::before,
-  .btn-secondary:hover::before,
-  .btn-outline:hover::before,
-  .btn-fill:focus-visible::before,
-  .btn-primary:focus-visible::before,
-  .btn-light:focus-visible::before,
-  .btn-secondary:focus-visible::before,
-  .btn-outline:focus-visible::before {
-    transform: translateY(0);
+  .section {
+    @apply py-20 md:py-28;
   }
 
+  /* ---- Buttons ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium
+           transition-all duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/25
+           disabled:opacity-60 disabled:pointer-events-none;
+  }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full
-           bg-primary-500 text-white font-semibold
-           transition-[color,box-shadow] duration-300
-           hover:text-ink-950 hover:shadow-[0_12px_40px_-12px_rgba(255,209,102,0.7)]
-           focus:outline-none focus-visible:ring-4 focus-visible:ring-secondary-300/40;
+    @apply btn bg-fg text-bg hover:opacity-90 shadow-[0_1px_2px_rgba(0,0,0,0.12)];
   }
-  .btn-light {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full
-           bg-white text-ink-950 font-semibold
-           transition-[color,box-shadow] duration-300
-           hover:shadow-[0_12px_40px_-12px_rgba(255,209,102,0.7)]
-           focus:outline-none focus-visible:ring-4 focus-visible:ring-secondary-300/40;
+  .btn-brand {
+    @apply btn text-white bg-gradient-to-r from-brand to-brand-2 hover:brightness-110
+           shadow-[0_8px_24px_-8px_rgb(var(--brand)/0.6)];
   }
-  .btn-secondary,
-  .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full
-           border border-white/20 text-white font-semibold
-           transition-[color,border-color] duration-300
-           hover:text-ink-950 hover:border-secondary-300
-           focus:outline-none focus-visible:ring-4 focus-visible:ring-secondary-300/30;
+  .btn-secondary {
+    @apply btn border border-line bg-surface text-fg hover:bg-subtle;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full
-           text-white/70 font-semibold hover:text-white hover:bg-white/5
-           transition-colors duration-200;
+    @apply btn text-muted hover:text-fg hover:bg-subtle;
+  }
+  /* kept for older markup (resume page, chatbot) */
+  .btn-light {
+    @apply btn-primary;
+  }
+  .btn-outline {
+    @apply btn-secondary;
   }
 
   /* ---- Surfaces ---- */
-  .card-dark {
-    @apply rounded-3xl border border-white/10 bg-white/[0.03];
+  .card {
+    @apply rounded-2xl border border-line bg-surface
+           shadow-[0_1px_2px_rgba(16,24,40,0.04),0_1px_3px_rgba(16,24,40,0.04)];
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/30
+           hover:shadow-[0_12px_32px_-12px_rgba(16,24,40,0.18)];
   }
 
-  /* Pointer-following glow + glowing border (Cursor.tsx feeds --mx / --my) */
-  .spotlight {
-    position: relative;
-    isolation: isolate;
-  }
-  .spotlight::before,
-  .spotlight::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-  }
-  .spotlight::before {
-    z-index: -1;
-    background: radial-gradient(
-      420px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(129, 137, 248, 0.16),
-      transparent 45%
-    );
-  }
-  .spotlight::after {
-    padding: 1px;
-    background: radial-gradient(
-      280px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(255, 209, 102, 0.6),
-      transparent 45%
-    );
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-  }
-  .spotlight:hover::before,
-  .spotlight:hover::after {
-    opacity: 1;
-  }
-
-  /* ---- Chips ---- */
   .chip {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full
-           border border-white/10 bg-white/[0.04] text-white/80 text-xs font-medium;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-subtle px-2.5 py-1
+           text-xs font-medium text-muted;
   }
-  .chip-accent {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full
-           bg-secondary-300 text-ink-950 text-xs font-bold;
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 backdrop-blur
+           px-3.5 py-1.5 text-sm text-muted shadow-sm;
   }
-
-  /* ---- Typography helpers ---- */
   .eyebrow {
-    @apply inline-flex items-center gap-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-white/50;
-  }
-  .accent {
-    font-family: var(--font-serif), Georgia, serif;
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-brand;
   }
   .text-gradient {
-    background: linear-gradient(100deg, #a5b0fc 0%, #c4b5fd 45%, #ffd166 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .text-outline {
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+    @apply bg-gradient-to-r from-brand to-brand-2 bg-clip-text text-transparent;
   }
 
-  /* ---- Animated underline link ---- */
-  .link-underline {
-    @apply relative inline-flex items-center gap-1;
-  }
-  .link-underline::after {
-    content: "";
-    @apply absolute left-0 -bottom-0.5 h-px w-full bg-current;
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
-  }
-  .link-underline:hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-
-  /* ---- Form fields (contact + chatbot) ---- */
+  /* ---- Forms ---- */
   .form-input {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 0.875rem;
-    font-size: 0.9rem;
-    color: #fff;
-    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
-  }
-  .form-input:focus {
-    outline: none;
-    border-color: #ffd166;
-    background: rgba(255, 255, 255, 0.06);
-    box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.12);
-  }
-  .form-input:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-  .form-input::placeholder {
-    color: rgba(255, 255, 255, 0.35);
-  }
-  select.form-input option {
-    background: #13141f;
-    color: #fff;
+    @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-fg
+           placeholder:text-muted/70 transition focus:outline-none focus:border-brand
+           focus:ring-4 focus:ring-brand/15 disabled:opacity-60;
   }
 }
 
 /* =========================================================
-   UTILITY LAYER
+   UTILITIES
    ========================================================= */
 @layer utilities {
-  .bg-grid-dark {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-    background-size: 72px 72px;
+  .bg-dots {
+    background-image: radial-gradient(rgb(var(--fg) / 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
-
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(var(--fg) / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--fg) / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .mask-fade {
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
+  }
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-  .marquee-mask {
-    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  }
-
   .aspect-project { aspect-ratio: 16 / 10; }
-
-  /* Idle letter ripple (used by <AnimatedText />) */
-  .letter-wave {
-    display: inline-block;
-    animation: letter-wave 7s ease-in-out infinite;
-    animation-delay: calc(var(--i, 0) * 70ms + 3s);
-  }
-}
-
-@keyframes letter-wave {
-  0%, 62%, 100% { transform: translateY(0); color: inherit; }
-  72% { transform: translateY(-0.07em); color: var(--wave, #ffd166); }
-  84% { transform: translateY(0); color: inherit; }
-}
-
-/* =========================================================
-   PHONES: the hero shows up on the first paint (no entrance
-   animation), so the main content appears fast on slow devices.
-   !important wins over the animation's inline styles.
-   ========================================================= */
-@media (max-width: 767px) {
-  .m-instant,
-  .m-instant-deep,
-  .m-instant-deep * {
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
-    filter: none !important;
-  }
-}
-
-/* =========================================================
-   FILM GRAIN — static noise texture over the home page
-   ========================================================= */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
-/* =========================================================
-   CUSTOM CURSOR — native cursor hidden only once the custom
-   one is running (Cursor.tsx adds .has-cursor), never on touch.
-   Form fields keep the native text cursor.
-   ========================================================= */
-@media (hover: hover) and (pointer: fine) {
-  html.has-cursor,
-  html.has-cursor * {
-    cursor: none !important;
-  }
-  html.has-cursor input,
-  html.has-cursor textarea,
-  html.has-cursor select,
-  html.has-cursor [contenteditable="true"] {
-    cursor: text !important;
-  }
-  html.has-cursor select {
-    cursor: pointer !important;
-  }
-}
-
-/* =========================================================
-   PAGE INTRO — pre-hydration cover
-   <html data-intro="on"> is set by an inline script before first paint;
-   IntroOverlay removes it as soon as its own blocks are on screen.
-   The animation is a pure-CSS failsafe: if JS never loads, the cover
-   disappears by itself after 8s instead of trapping the visitor.
-   ========================================================= */
-html[data-intro="on"] body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 99;
-  background: #0a0a12;
-  animation: intro-cover-failsafe 0.01s linear 8s forwards;
-}
-@keyframes intro-cover-failsafe {
-  to { opacity: 0; visibility: hidden; }
 }
 
 /* =========================================================
    SCROLLBAR
    ========================================================= */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #05050a;
-}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgb(var(--bg)); }
 ::-webkit-scrollbar-thumb {
-  background: #262838;
+  background: rgb(var(--line));
   border-radius: 9999px;
-  border: 2px solid #05050a;
+  border: 2px solid rgb(var(--bg));
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #ffd166;
-}
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--muted)); }
 
 /* =========================================================
    PRINT — the resume page prints on white paper
    ========================================================= */
 @media print {
-  html,
-  body {
-    background: #fff !important;
-    color-scheme: light;
-  }
-  .grain,
-  .cursor-layer {
-    display: none !important;
-  }
+  html, body { background: #fff !important; color-scheme: light; }
 }
 
 /* =========================================================
    REDUCED MOTION
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
-
-  /* logo strips: stop sliding, let people scroll them by hand instead */
-  .marquee-viewport {
-    overflow-x: auto;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-  .marquee-track { animation: none !important; transform: none !important; }
-  .marquee-dup { display: none !important; }
 }

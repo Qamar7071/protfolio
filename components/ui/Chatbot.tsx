@@ -487,14 +487,14 @@ function ChatbotWidget() {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             transition={{ type: "spring", stiffness: 260, damping: 20 }}
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[45] flex items-center gap-2.5 p-3.5 sm:px-5 sm:py-3 rounded-full bg-white text-ink-950 font-semibold shadow-[0_20px_50px_-12px_rgba(0,0,0,0.8)] hover:bg-secondary-300 transition-colors duration-300"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[45] flex items-center gap-2.5 p-3.5 sm:px-5 sm:py-3 rounded-full bg-fg text-bg font-semibold shadow-[0_16px_40px_-12px_rgba(16,24,40,0.45)] hover:opacity-90 transition-colors duration-300"
             aria-label="Ask Qamar, open chat"
           >
             <MessageCircle className="w-5 h-5" />
             <span className="hidden sm:inline">Ask Qamar</span>
             <span className="absolute -top-1 -right-1 flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-400 opacity-75" />
-              <span className="relative inline-flex h-3 w-3 rounded-full bg-secondary-300" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
+              <span className="relative inline-flex h-3 w-3 rounded-full bg-amber-400" />
             </span>
           </motion.button>
         )}
@@ -509,7 +509,7 @@ function ChatbotWidget() {
             exit={{ opacity: 0, y: 40, scale: 0.95 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
             className={cn(
-              "fixed z-[75] bg-ink-900 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.85)] border border-white/10",
+              "fixed z-[75] bg-surface shadow-2xl border border-line",
               "inset-x-0 bottom-0 rounded-t-3xl max-h-[85vh]",
               "sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[400px] sm:h-[600px] sm:max-h-[85vh] sm:rounded-3xl",
               "flex flex-col overflow-hidden",
@@ -517,7 +517,7 @@ function ChatbotWidget() {
             role="dialog"
           >
             {/* Header */}
-            <div className="bg-gradient-to-r from-primary-600 to-violet-600 text-white px-5 py-4 flex items-center justify-between shrink-0">
+            <div className="bg-gradient-to-r from-indigo-600 to-violet-600 text-white px-5 py-4 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
                 <div className="relative w-10 h-10 rounded-full bg-white/20 backdrop-blur flex items-center justify-center">
                   <Sparkles className="w-5 h-5" />
@@ -553,7 +553,7 @@ function ChatbotWidget() {
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-ink-950/60 relative" data-lenis-prevent>
+            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-subtle relative" data-lenis-prevent>
               {messages.map((msg) => (
                 <div key={msg.id}>
                   <MessageBubble message={msg} />
@@ -580,14 +580,14 @@ function ChatbotWidget() {
 
               {messages.length === 1 && !isTyping && !anyStreaming && (
                 <div className="pt-2">
-                  <p className="text-xs text-white/55 font-semibold mb-2 px-1">Try asking:</p>
+                  <p className="text-xs text-muted font-semibold mb-2 px-1">Try asking:</p>
                   <div className="flex flex-wrap gap-2">
                     {SUGGESTIONS.map((s) => (
                       <button
                         key={s}
                         type="button"
                         onClick={() => sendMessage(s)}
-                        className="text-xs bg-white/[0.04] border border-white/10 hover:border-secondary-300 hover:text-secondary-300 text-white/75 px-3 py-1.5 rounded-full font-medium transition-colors"
+                        className="text-xs bg-subtle border border-line hover:border-brand hover:text-brand text-fg px-3 py-1.5 rounded-full font-medium transition-colors"
                       >
                         {s}
                       </button>
@@ -604,7 +604,7 @@ function ChatbotWidget() {
                 <button
                   type="button"
                   onClick={skipStreaming}
-                  className="text-xs bg-ink-800 border border-white/10 hover:border-secondary-300 hover:text-secondary-300 text-white/60 px-3 py-1 rounded-full font-semibold flex items-center gap-1"
+                  className="text-xs bg-surface border border-line hover:border-brand hover:text-brand text-muted px-3 py-1 rounded-full font-semibold flex items-center gap-1"
                 >
                   <SkipForward className="w-3 h-3" />
                   Skip
@@ -613,7 +613,7 @@ function ChatbotWidget() {
             )}
 
             {/* Input */}
-            <div className="p-3 border-t border-white/10 bg-ink-900 shrink-0">
+            <div className="p-3 border-t border-line bg-surface shrink-0">
               <div className="flex items-center gap-2">
                 <input
                   ref={inputRef}
@@ -627,20 +627,20 @@ function ChatbotWidget() {
                     }
                   }}
                   placeholder="Ask about Qamar..."
-                  className="flex-1 px-4 py-2.5 bg-white/[0.05] border border-white/10 focus:border-secondary-300 focus:bg-white/[0.07] focus:outline-none rounded-full text-sm placeholder:text-white/35 text-white"
+                  className="flex-1 px-4 py-2.5 bg-subtle border border-line focus:border-brand focus:bg-surface focus:outline-none rounded-full text-sm placeholder:text-muted text-fg"
                   disabled={isTyping}
                 />
                 <button
                   type="button"
                   onClick={() => sendMessage(input)}
                   disabled={!input.trim() || isTyping}
-                  className="w-10 h-10 rounded-full bg-secondary-300 text-ink-950 hover:bg-white disabled:bg-white/10 disabled:text-white/40 disabled:cursor-not-allowed flex items-center justify-center transition-colors shrink-0"
+                  className="w-10 h-10 rounded-full bg-gradient-to-r from-brand to-brand-2 text-white hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center transition-colors shrink-0"
                   aria-label="Send"
                 >
                   <Send className="w-4 h-4" />
                 </button>
               </div>
-              <p className="text-[10px] text-white/55 text-center mt-2 flex items-center justify-center gap-1">
+              <p className="text-[10px] text-muted text-center mt-2 flex items-center justify-center gap-1">
                 <Sparkles className="w-2.5 h-2.5" />
                 AI-powered · Notification sent to Qamar via WhatsApp
               </p>
@@ -696,7 +696,7 @@ function ContactFormOverlay({ onClose }: { onClose: () => void }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="absolute inset-0 z-10 bg-ink-900/95 backdrop-blur-sm flex items-start justify-center p-5 overflow-y-auto" data-lenis-prevent
+      className="absolute inset-0 z-10 bg-surface/95 backdrop-blur-sm flex items-start justify-center p-5 overflow-y-auto" data-lenis-prevent
     >
       <motion.div
         initial={{ y: 20, opacity: 0 }}
@@ -706,13 +706,13 @@ function ContactFormOverlay({ onClose }: { onClose: () => void }) {
       >
         {sent ? (
           <div className="text-center py-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-400/15 text-emerald-300 mb-4">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 mb-4">
               <CheckCircle2 className="w-10 h-10" />
             </div>
-            <h3 className="text-xl font-display font-bold text-white mb-2">
+            <h3 className="text-xl font-display font-bold text-fg mb-2">
               Almost there! 🎉
             </h3>
-            <p className="text-sm text-white/55">
+            <p className="text-sm text-muted">
               WhatsApp is opening — just click <strong>Send</strong> to deliver your message to Qamar.
             </p>
           </div>
@@ -720,17 +720,17 @@ function ContactFormOverlay({ onClose }: { onClose: () => void }) {
           <>
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-lg font-display font-bold text-white">
+                <h3 className="text-lg font-display font-bold text-fg">
                   Send Qamar a message
                 </h3>
-                <p className="text-xs text-white/55 mt-0.5">
+                <p className="text-xs text-muted mt-0.5">
                   Direct WhatsApp — usually replies within 24h
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-white/55"
+                className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-muted"
                 aria-label="Close form"
               >
                 <X className="w-4 h-4" />
@@ -739,7 +739,7 @@ function ContactFormOverlay({ onClose }: { onClose: () => void }) {
 
             <form onSubmit={handleSubmit} className="space-y-3">
               <div>
-                <label className="block text-xs font-bold text-white/75 mb-1">
+                <label className="block text-xs font-bold text-fg mb-1">
                   Your Name
                 </label>
                 <input
@@ -748,11 +748,11 @@ function ContactFormOverlay({ onClose }: { onClose: () => void }) {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="John Doe"
                   disabled={sending}
-                  className="w-full px-3 py-2 bg-white/[0.05] border border-white/10 focus:border-secondary-300 focus:bg-white/[0.07] focus:outline-none rounded-lg text-sm text-white placeholder:text-white/35"
+                  className="w-full px-3 py-2 bg-subtle border border-line focus:border-brand focus:bg-surface focus:outline-none rounded-lg text-sm text-fg placeholder:text-muted"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-white/75 mb-1">
+                <label className="block text-xs font-bold text-fg mb-1">
                   Email
                 </label>
                 <input
@@ -761,11 +761,11 @@ function ContactFormOverlay({ onClose }: { onClose: () => void }) {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   disabled={sending}
-                  className="w-full px-3 py-2 bg-white/[0.05] border border-white/10 focus:border-secondary-300 focus:bg-white/[0.07] focus:outline-none rounded-lg text-sm text-white placeholder:text-white/35"
+                  className="w-full px-3 py-2 bg-subtle border border-line focus:border-brand focus:bg-surface focus:outline-none rounded-lg text-sm text-fg placeholder:text-muted"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-white/75 mb-1">
+                <label className="block text-xs font-bold text-fg mb-1">
                   Your Message
                 </label>
                 <textarea
@@ -774,7 +774,7 @@ function ContactFormOverlay({ onClose }: { onClose: () => void }) {
                   placeholder="Hi Qamar, I'd like to discuss..."
                   rows={4}
                   disabled={sending}
-                  className="w-full px-3 py-2 bg-white/[0.05] border border-white/10 focus:border-secondary-300 focus:bg-white/[0.07] focus:outline-none rounded-lg text-sm text-white placeholder:text-white/35 resize-none"
+                  className="w-full px-3 py-2 bg-subtle border border-line focus:border-brand focus:bg-surface focus:outline-none rounded-lg text-sm text-fg placeholder:text-muted resize-none"
                 />
               </div>
 
@@ -796,7 +796,7 @@ function ContactFormOverlay({ onClose }: { onClose: () => void }) {
                 )}
               </button>
 
-              <p className="text-[10px] text-white/55 text-center">
+              <p className="text-[10px] text-muted text-center">
                 Message opens in WhatsApp — click Send there to deliver.
                 No spam, no data stored.
               </p>
@@ -835,8 +835,8 @@ function MessageBubble({ message }: { message: Message }) {
         className={cn(
           "max-w-[80%] px-4 py-2.5 rounded-2xl text-sm whitespace-pre-wrap break-words leading-relaxed",
           isBot
-            ? "bg-white/[0.06] text-white/90 rounded-tl-sm border border-white/10"
-            : "bg-primary-500 text-white rounded-tr-sm",
+            ? "bg-subtle text-fg rounded-tl-sm border border-line"
+            : "bg-gradient-to-r from-indigo-600 to-violet-600 text-white rounded-tr-sm",
         )}
       >
         {formatText(shownText)}
@@ -854,13 +854,13 @@ function ThinkingIndicator() {
       <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-primary-700 text-white flex items-center justify-center shrink-0 shadow-soft">
         <Sparkles className="w-4 h-4 animate-pulse" />
       </div>
-      <div className="bg-white/[0.06] border border-white/10 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-2">
+      <div className="bg-subtle border border-line rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-2">
         <div className="flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-secondary-300 animate-bounce" style={{ animationDelay: "0ms" }} />
-          <span className="w-2 h-2 rounded-full bg-secondary-300 animate-bounce" style={{ animationDelay: "150ms" }} />
-          <span className="w-2 h-2 rounded-full bg-secondary-300 animate-bounce" style={{ animationDelay: "300ms" }} />
+          <span className="w-2 h-2 rounded-full bg-amber-400 animate-bounce" style={{ animationDelay: "0ms" }} />
+          <span className="w-2 h-2 rounded-full bg-amber-400 animate-bounce" style={{ animationDelay: "150ms" }} />
+          <span className="w-2 h-2 rounded-full bg-amber-400 animate-bounce" style={{ animationDelay: "300ms" }} />
         </div>
-        <span className="text-xs text-white/55 font-medium">Thinking...</span>
+        <span className="text-xs text-muted font-medium">Thinking...</span>
       </div>
     </div>
   );

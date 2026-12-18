@@ -1,69 +1,127 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useMotionValueEvent,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+/* eslint-disable @next/next/no-img-element */
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertTriangle,
-  ArrowRight,
   ArrowUpRight,
   BarChart3,
+  ChevronDown,
   Code2,
   Database,
   ExternalLink,
   FileText,
   Github,
-  Layers,
   Microscope,
   Rocket,
   Star,
   X,
 } from "lucide-react";
 
-import { PROJECTS, SOCIAL_LINKS } from "@/lib/constants";
+import { PROJECTS, PROJECT_CATEGORIES, SOCIAL_LINKS } from "@/lib/constants";
 import { lockScroll, unlockScroll } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
 import SectionHeader from "@/components/ui/SectionHeader";
-import TiltCard from "@/components/fx/TiltCard";
-import Magnetic from "@/components/fx/Magnetic";
-import { Reveal, SplitText } from "@/components/fx/Reveal";
-import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 
 type Project = (typeof PROJECTS)[number];
+type Category = (typeof PROJECT_CATEGORIES)[number];
 
-const pad = (n: number) => String(n).padStart(2, "0");
 const isLive = (p: Project) => Boolean(p.liveUrl) && (p.liveUrl as string) !== "#";
 const hasCode = (p: Project) => Boolean(p.githubUrl) && (p.githubUrl as string) !== "#";
 const contain = (p: Project) => "imageFit" in p && p.imageFit === "contain";
+const field = <K extends string>(p: Project, k: K) =>
+  (k in p ? (p as unknown as Record<K, unknown>)[k] : undefined) as string | readonly string[] | undefined;
 
-const INTRO_TEXT =
-  "Deployed AI and ML apps. Open any project for its dataset, method and results, with code linked where it's public.";
+const FIRST = 6;
 
 /* -------------------------------------------------------------------------- */
-/*  PROJECTS                                                                  */
-/*  • desktop: the section pins and vertical scrolling slides the work        */
-/*    sideways (horizontal scroll gallery)                                    */
-/*  • phones, tablets and reduced motion: a plain stacked list                */
+/*  PROJECTS — filter tabs, card grid, "show all", details dialog             */
 /* -------------------------------------------------------------------------- */
 export default function Projects() {
+  const [category, setCategory] = useState<Category>("All");
+  const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState<Project | null>(null);
-  const reduce = useReducedMotionSafe();
   const close = useCallback(() => setSelected(null), []);
 
+  const counts = useMemo(() => {
+    const c: Record<string, number> = { All: PROJECTS.length };
+    PROJECTS.forEach((p) => (c[p.category] = (c[p.category] ?? 0) + 1));
+    return c;
+  }, []);
+
+  const list = category === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === category);
+  const visible = showAll ? list : list.slice(0, FIRST);
+
   return (
-    <section id="projects" className="relative">
-      <div className="hidden lg:block">
-        {reduce ? <StackedList onSelect={setSelected} /> : <HorizontalGallery onSelect={setSelected} />}
-      </div>
-      <div className="lg:hidden">
-        <StackedList onSelect={setSelected} />
+    <section id="projects" className="section bg-subtle/60 border-y border-line">
+      <div className="container-custom">
+        <SectionHeader
+          eyebrow="Selected work"
+          title="Projects you can"
+          highlight="open and try"
+          description="Deployed AI and ML apps, agents and websites. Open any project for its dataset, method and results, with code linked where it's public."
+        />
+
+        {/* filter */}
+        <div
+          role="tablist"
+          aria-label="Project categories"
+          className="-mx-5 px-5 mb-10 flex gap-2 overflow-x-auto no-scrollbar sm:mx-0 sm:px-0 sm:flex-wrap sm:justify-center"
+        >
+          {PROJECT_CATEGORIES.map((c) => {
+            const on = c === category;
+            return (
+              <button
+                key={c}
+                role="tab"
+                type="button"
+                aria-selected={on}
+                onClick={() => {
+                  setCategory(c);
+                  setShowAll(false);
+                }}
+                className={cn(
+                  "shrink-0 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+                  on ? "border-fg bg-fg text-bg" : "border-line bg-surface text-muted hover:text-fg",
+                )}
+              >
+                {c}
+                <span className={cn("text-xs", on ? "text-bg/70" : "text-muted/80")}>{counts[c] ?? 0}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <motion.ul layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence initial={false} mode="popLayout">
+            {visible.map((p) => (
+              <motion.li
+                key={p.id}
+                layout
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <ProjectCard project={p} onOpen={() => setSelected(p)} />
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </motion.ul>
+
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+          {list.length > FIRST && (
+            <button type="button" onClick={() => setShowAll((s) => !s)} className="btn-secondary">
+              {showAll ? "Show fewer" : `Show all ${list.length} projects`}
+              <ChevronDown className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")} aria-hidden="true" />
+            </button>
+          )}
+          <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+            <Github className="h-4 w-4" aria-hidden="true" />
+            Everything on GitHub
+          </a>
+        </div>
       </div>
 
       <ProjectModal project={selected} onClose={close} />
@@ -72,254 +130,92 @@ export default function Projects() {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  HORIZONTAL GALLERY                                                        */
-/* -------------------------------------------------------------------------- */
-function HorizontalGallery({ onSelect }: { onSelect: (p: Project) => void }) {
-  const outer = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const [distance, setDistance] = useState(0);
-  const [active, setActive] = useState(0);
-  const dist = useMotionValue(0);
-
-  useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    const measure = () => {
-      const d = Math.max(0, el.scrollWidth - window.innerWidth);
-      dist.set(d);
-      setDistance(d);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    window.addEventListener("resize", measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, [dist]);
-
-  const { scrollYProgress } = useScroll({ target: outer, offset: ["start start", "end end"] });
-  const x = useTransform([scrollYProgress, dist], ([p, d]: number[]) => -p * d);
-  const bar = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
-
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    setActive(Math.min(PROJECTS.length - 1, Math.max(0, Math.round(p * (PROJECTS.length + 1)) - 1)));
-  });
-
+function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
   return (
-    <div ref={outer} className="relative" style={{ height: `calc(100vh + ${distance}px)` }}>
-      <div className="sticky top-0 h-screen overflow-hidden flex flex-col">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_10%_90%,rgba(99,102,241,0.16),transparent_55%)]"
-        />
-
-        {/* top bar: label + progress */}
-        <div className="container-custom w-full pt-28 flex items-end justify-between gap-6">
-          <p className="eyebrow">
-            <span className="text-secondary-300">(03)</span>
-            <span className="h-px w-10 bg-white/25" aria-hidden="true" />
-            <span>Selected work</span>
-          </p>
-          <div className="flex items-center gap-4 font-display text-sm text-white/55" aria-hidden="true">
-            <span className="tabular-nums text-white">{pad(active + 1)}</span>
-            <span className="relative block w-44 h-px bg-white/15 overflow-hidden">
-              <motion.span style={{ scaleX: bar }} className="absolute inset-0 origin-left bg-secondary-300" />
-            </span>
-            <span className="tabular-nums">{pad(PROJECTS.length)}</span>
-          </div>
-        </div>
-
-        {/* sliding track */}
-        <motion.div
-          ref={track}
-          style={{ x }}
-          className="flex-1 flex items-center gap-12 xl:gap-16 w-max pl-[max(2rem,calc((100vw-80rem)/2+2rem))] pr-[8vw] will-change-transform"
-        >
-          <div className="shrink-0 w-[min(34vw,470px)] pr-4">
-            <SplitText
-              as="h2"
-              text={"Selected\n*work*"}
-              className="font-display font-bold text-white text-[clamp(3.5rem,7vw,7.25rem)] leading-[0.9] tracking-[-0.045em]"
-            />
-            <Reveal delay={0.3}>
-              <p className="mt-8 text-white/60 leading-relaxed max-w-[36ch]">{INTRO_TEXT}</p>
-              <p className="mt-10 eyebrow">
-                Keep scrolling
-                <ArrowRight className="w-4 h-4 text-secondary-300 animate-pulse" aria-hidden="true" />
-              </p>
-            </Reveal>
-          </div>
-
-          {PROJECTS.map((p, i) => (
-            <ProjectCard
-              key={p.id}
-              project={p}
-              index={i}
-              onSelect={() => onSelect(p)}
-              className="shrink-0 w-[min(60vw,760px,calc((100vh-360px)*1.6))]"
-            />
-          ))}
-
-          <div className="shrink-0 w-[min(30vw,420px)] flex flex-col items-start gap-10">
-            <p className="font-display font-bold text-white text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[0.95] tracking-[-0.04em]">
-              More on <span className="accent text-gradient pr-1">GitHub</span>
-            </p>
-            <Magnetic strength={0.4}>
-              <a
-                href={SOCIAL_LINKS.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group grid place-items-center w-40 h-40 rounded-full bg-secondary-300 text-ink-950 font-display font-semibold text-lg transition-transform duration-500 hover:scale-105"
-              >
-                <span className="flex flex-col items-center gap-1">
-                  <Github className="w-6 h-6" aria-hidden="true" />
-                  All repos
-                </span>
-              </a>
-            </Magnetic>
-          </div>
-        </motion.div>
-      </div>
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/*  STACKED LIST (phones / tablets / reduced motion)                          */
-/* -------------------------------------------------------------------------- */
-function StackedList({ onSelect }: { onSelect: (p: Project) => void }) {
-  return (
-    <div className="container-custom section-padding">
-      <SectionHeader index="03" label="Selected work" title="Selected *work*" description={INTRO_TEXT} />
-      <ul className="grid md:grid-cols-2 gap-x-6 gap-y-16">
-        {PROJECTS.map((p, i) => (
-          <Reveal as="li" key={p.id} delay={(i % 2) * 0.1}>
-            <ProjectCard project={p} index={i} onSelect={() => onSelect(p)} />
-          </Reveal>
-        ))}
-      </ul>
-      <Reveal className="mt-16">
-        <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="btn-secondary">
-          <Github className="w-4 h-4" aria-hidden="true" />
-          All projects on GitHub
-          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-        </a>
-      </Reveal>
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/*  PROJECT CARD                                                              */
-/* -------------------------------------------------------------------------- */
-function ProjectCard({
-  project,
-  index,
-  onSelect,
-  className,
-}: {
-  project: Project;
-  index: number;
-  onSelect: () => void;
-  className?: string;
-}) {
-  const live = isLive(project);
-  const code = hasCode(project);
-
-  return (
-    <article className={cn("group", className)}>
-      <div className="flex items-center justify-between mb-4 text-sm">
-        <span className="font-display text-white/55 tabular-nums">
-          {pad(index + 1)} / {pad(PROJECTS.length)}
-        </span>
-        <span className="chip">{project.category}</span>
-      </div>
-
-      <TiltCard
-        max={5}
-        role="button"
-        tabIndex={0}
+    <article className="group card card-hover h-full overflow-hidden flex flex-col">
+      <button
+        type="button"
+        onClick={onOpen}
         aria-label={`${project.featured ? "Featured: " : ""}Open details for ${project.title}`}
-        data-cursor="view"
-        data-cursor-label="Open"
-        onClick={onSelect}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            onSelect();
-          }
-        }}
-        className="relative aspect-[16/10] rounded-[1.75rem] overflow-hidden border border-white/10 bg-ink-800 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-secondary-300/40"
+        className="relative block aspect-project overflow-hidden bg-subtle border-b border-line"
       >
         <ProjectImage
           project={project}
-          className="transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]"
+          className="transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-950/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         {project.featured && (
-          <span className="absolute top-4 left-4 chip-accent">
-            <Star className="w-3 h-3 fill-current" aria-hidden="true" />
+          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-surface/90 px-2.5 py-1 text-xs font-semibold text-fg backdrop-blur ring-1 ring-line">
+            <Star className="h-3 w-3 fill-amber-400 text-amber-400" aria-hidden="true" />
             Featured
           </span>
         )}
-      </TiltCard>
+      </button>
 
-      <div className="mt-6 flex items-start justify-between gap-5">
-        <div className="min-w-0">
-          <h3 className="font-display text-2xl xl:text-[2rem] font-bold tracking-tight text-white leading-tight transition-colors duration-300 group-hover:text-secondary-300">
-            {project.title}
-          </h3>
-          <p className="mt-2 text-white/55 leading-relaxed line-clamp-2 max-w-[58ch]">{project.description}</p>
-        </div>
-        <div className="flex gap-2 shrink-0">
-          {live && (
-            <RoundLink href={project.liveUrl} label={`Open ${project.title} live`}>
-              <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
-            </RoundLink>
-          )}
-          {code && (
-            <RoundLink href={project.githubUrl} label={`Source code of ${project.title}`}>
-              <Github className="w-5 h-5" aria-hidden="true" />
-            </RoundLink>
-          )}
+      <div className="flex flex-1 flex-col p-5">
+        <p className="text-xs font-semibold text-brand">{project.category}</p>
+        <h3 className="mt-1.5 text-lg font-semibold leading-snug text-fg">{project.title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted line-clamp-3">{project.description}</p>
+        <ul className="mt-4 mb-5 flex flex-wrap gap-1.5">
+          {project.tech.slice(0, 4).map((t) => (
+            <li key={t} className="chip">
+              {t}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-auto -mx-5 -mb-2 flex items-center gap-1 border-t border-line px-5 pt-2">
+          <button type="button" onClick={onOpen} className="btn-ghost !px-3 !py-2 -ml-3">
+            Details
+          </button>
+          <span className="ml-auto flex items-center gap-1">
+            {isLive(project) && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost !px-3 !py-2"
+                aria-label={`Open ${project.title} live`}
+              >
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                Live
+              </a>
+            )}
+            {hasCode(project) && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost !px-3 !py-2"
+                aria-label={`Source code of ${project.title}`}
+              >
+                <Github className="h-4 w-4" aria-hidden="true" />
+                Code
+              </a>
+            )}
+          </span>
         </div>
       </div>
-
-      <ul className="mt-4 flex flex-wrap gap-2">
-        {project.tech.slice(0, 5).map((t) => (
-          <li key={t} className="chip">
-            {t}
-          </li>
-        ))}
-      </ul>
     </article>
   );
 }
 
 function ProjectImage({ project, className }: { project: Project; className?: string }) {
   const [failed, setFailed] = useState(false);
-
   if (failed) {
     return (
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 bg-gradient-to-br from-primary-500/20 to-ink-900">
-        <Code2 className="w-12 h-12 text-white/55" aria-hidden="true" />
-        <p className="text-sm font-semibold text-white/50 text-center">{project.title}</p>
-      </div>
+      <span className="absolute inset-0 grid place-items-center text-muted">
+        <Code2 className="h-10 w-10" aria-hidden="true" />
+      </span>
     );
   }
-
   return (
-    // eslint-disable-next-line @next/next/no-img-element
     <img
       src={project.image}
-      alt={`Screenshot of ${project.title}`}
+      alt=""
       loading="lazy"
       draggable={false}
       onError={() => setFailed(true)}
       className={cn(
-        "absolute inset-0 w-full h-full",
+        "absolute inset-0 h-full w-full",
         contain(project) ? "object-contain bg-[#0a1e3a]" : "object-cover object-top",
         className,
       )}
@@ -327,24 +223,6 @@ function ProjectImage({ project, className }: { project: Project; className?: st
   );
 }
 
-function RoundLink({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      title={label}
-      onClick={(e) => e.stopPropagation()}
-      className="btn-fill grid place-items-center w-12 h-12 rounded-full border border-white/15 text-white hover:text-ink-950 hover:border-secondary-300 transition-colors duration-300"
-    >
-      {children}
-    </a>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/*  PROJECT MODAL — dataset, method, results, disclaimer                      */
 /* -------------------------------------------------------------------------- */
 function ProjectModal({ project, onClose }: { project: Project | null; onClose: () => void }) {
   useEffect(() => {
@@ -358,142 +236,120 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
     };
   }, [project, onClose]);
 
-  const dataset = project && "dataset" in project ? (project as { dataset?: string }).dataset : undefined;
-  const methodology =
-    project && "methodology" in project ? (project as { methodology?: string }).methodology : undefined;
-  const evaluation =
-    project && "evaluation" in project ? (project as { evaluation?: readonly string[] }).evaluation : undefined;
-  const disclaimer =
-    project && "disclaimer" in project ? (project as { disclaimer?: string }).disclaimer : undefined;
+  const dataset = project ? (field(project, "dataset") as string | undefined) : undefined;
+  const methodology = project ? (field(project, "methodology") as string | undefined) : undefined;
+  const evaluation = project ? (field(project, "evaluation") as readonly string[] | undefined) : undefined;
+  const disclaimer = project ? (field(project, "disclaimer") as string | undefined) : undefined;
 
   return (
     <AnimatePresence>
       {project && (
         <motion.div
-          key="overlay"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          data-lenis-prevent
-          className="fixed inset-0 z-[80] bg-ink-950/80 backdrop-blur-md flex items-end sm:items-center justify-center sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm sm:p-6"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="project-modal-title"
+          aria-labelledby="project-title"
         >
           <motion.div
-            initial={{ opacity: 0, y: 80, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 60, scale: 0.97 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 30 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-t-[2rem] sm:rounded-[2rem] border border-white/10 bg-ink-900 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)]"
+            className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-3xl border border-line bg-surface shadow-2xl"
           >
-            <div className="relative aspect-project overflow-hidden bg-ink-800">
+            <div className="relative aspect-project bg-subtle">
               <ProjectImage project={project} />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-transparent to-transparent" />
               <button
                 type="button"
                 onClick={onClose}
-                className="absolute top-4 right-4 grid place-items-center w-11 h-11 rounded-full bg-ink-950/70 backdrop-blur border border-white/15 text-white hover:bg-secondary-300 hover:text-ink-950 transition-colors"
+                className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-surface/90 text-fg ring-1 ring-line backdrop-blur hover:bg-surface"
                 aria-label="Close"
               >
-                <X className="w-5 h-5" />
+                <X className="h-5 w-5" />
               </button>
-              <div className="absolute bottom-4 left-5 flex gap-2">
-                <span className="chip !bg-ink-950/70 backdrop-blur">{project.category}</span>
-                {project.featured && (
-                  <span className="chip-accent">
-                    <Star className="w-3 h-3 fill-current" aria-hidden="true" />
-                    Featured
-                  </span>
-                )}
-              </div>
             </div>
 
-            <div className="p-6 sm:p-9">
-              <h2 id="project-modal-title" className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            <div className="p-6 sm:p-8">
+              <p className="text-sm font-semibold text-brand">{project.category}</p>
+              <h2 id="project-title" className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-fg">
                 {project.title}
               </h2>
-              <p className="mt-4 text-white/65 leading-relaxed">{project.description}</p>
+              <p className="mt-3 leading-relaxed text-muted">{project.description}</p>
 
-              <div className="mt-8">
-                <h3 className="eyebrow mb-3">
-                  <Layers className="w-4 h-4" aria-hidden="true" />
-                  Tech stack
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((t) => (
-                    <span key={t} className="chip">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {project.tech.map((t) => (
+                  <li key={t} className="chip">
+                    {t}
+                  </li>
+                ))}
+              </ul>
 
               {dataset && (
-                <DetailBlock icon={<Database className="w-4 h-4" />} title="Dataset">
+                <Block icon={<Database className="h-4 w-4" />} title="Dataset">
                   <p>{dataset}</p>
-                </DetailBlock>
+                </Block>
               )}
               {methodology && (
-                <DetailBlock icon={<Microscope className="w-4 h-4" />} title="Methodology">
+                <Block icon={<Microscope className="h-4 w-4" />} title="Method">
                   <p>{methodology}</p>
-                </DetailBlock>
+                </Block>
               )}
               {evaluation && evaluation.length > 0 && (
-                <DetailBlock icon={<BarChart3 className="w-4 h-4" />} title="Results" accent>
+                <Block icon={<BarChart3 className="h-4 w-4" />} title="Results" accent>
                   <ul className="space-y-2">
-                    {evaluation.map((item, i) => (
-                      <li key={i} className="flex items-start gap-2.5">
-                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-secondary-300 shrink-0" aria-hidden="true" />
-                        <span>{item}</span>
+                    {evaluation.map((e) => (
+                      <li key={e} className="flex gap-2.5">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                        {e}
                       </li>
                     ))}
                   </ul>
-                </DetailBlock>
+                </Block>
               )}
               {disclaimer && (
-                <DetailBlock icon={<AlertTriangle className="w-4 h-4" />} title="Note" warn>
+                <Block icon={<AlertTriangle className="h-4 w-4" />} title="Note" warn>
                   <p>{disclaimer}</p>
-                </DetailBlock>
+                </Block>
               )}
 
-              {(isLive(project) || hasCode(project)) && (
-                <div className="mt-8 pt-8 border-t border-white/10 flex flex-wrap gap-3">
+              {isLive(project) || hasCode(project) ? (
+                <div className="mt-8 flex flex-wrap gap-3 border-t border-line pt-6">
                   {isLive(project) && (
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-light">
-                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
                       Live demo
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
                   )}
                   {hasCode(project) && (
                     <>
                       <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary">
-                        <Github className="w-4 h-4" aria-hidden="true" />
+                        <Github className="h-4 w-4" aria-hidden="true" />
                         Source code
                       </a>
                       <a
                         href={`${project.githubUrl}#readme`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-secondary"
+                        className="btn-ghost"
                       >
-                        <FileText className="w-4 h-4" aria-hidden="true" />
+                        <FileText className="h-4 w-4" aria-hidden="true" />
                         README
                       </a>
                     </>
                   )}
                 </div>
-              )}
-
-              {!isLive(project) && !hasCode(project) && (
-                <div className="mt-8 p-5 rounded-2xl border border-white/10 bg-white/[0.03] text-sm text-white/60 flex items-start gap-3">
-                  <Rocket className="w-5 h-5 text-secondary-300 shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <p className="font-semibold text-white mb-0.5">Not published yet</p>
-                    <p>Ask me for a walkthrough through the Contact section.</p>
-                  </div>
+              ) : (
+                <div className="mt-8 flex gap-3 rounded-2xl border border-line bg-subtle p-4 text-sm text-muted">
+                  <Rocket className="h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
+                  <p>
+                    <span className="font-medium text-fg">Not published yet.</span> Ask me for a walkthrough
+                    through the contact form.
+                  </p>
                 </div>
               )}
             </div>
@@ -504,7 +360,7 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
   );
 }
 
-function DetailBlock({
+function Block({
   icon,
   title,
   children,
@@ -520,18 +376,18 @@ function DetailBlock({
   return (
     <div
       className={cn(
-        "mt-5 p-5 rounded-2xl border text-sm leading-relaxed",
+        "mt-5 rounded-2xl border p-5 text-sm leading-relaxed",
         warn
-          ? "border-amber-400/25 bg-amber-400/[0.06] text-amber-100/80"
+          ? "border-amber-300/50 bg-amber-50 text-amber-900 dark:border-amber-400/25 dark:bg-amber-400/[0.07] dark:text-amber-100/90"
           : accent
-            ? "border-secondary-300/25 bg-secondary-300/[0.05] text-white/75"
-            : "border-white/10 bg-white/[0.03] text-white/70",
+            ? "border-brand/25 bg-brand/[0.05] text-fg/90"
+            : "border-line bg-subtle text-fg/85",
       )}
     >
       <h3
         className={cn(
-          "mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em]",
-          warn ? "text-amber-300" : accent ? "text-secondary-300" : "text-white/50",
+          "mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em]",
+          warn ? "text-amber-700 dark:text-amber-300" : accent ? "text-brand" : "text-muted",
         )}
       >
         {icon}

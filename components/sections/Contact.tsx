@@ -25,8 +25,8 @@ import {
 
 import { SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
 import BrandLogo from "@/components/ui/BrandLogo";
-import Magnetic from "@/components/fx/Magnetic";
-import { LineReveal, Reveal, SplitText } from "@/components/fx/Reveal";
+import { Reveal } from "@/components/fx/Reveal";
+import SectionHeader from "@/components/ui/SectionHeader";
 import { cn } from "@/lib/utils";
 
 /* -------------------------------------------------------------------------- */
@@ -185,121 +185,62 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative section-padding overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[120vw] h-[70vh] bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.18),transparent_60%)]" />
-        <div className="absolute bottom-0 right-0 w-[40vw] h-[40vw] rounded-full bg-[radial-gradient(circle,rgba(255,209,102,0.08),transparent_60%)]" />
-      </div>
-
+    <section id="contact" className="section">
       <div className="container-custom">
-        <Reveal y={16} className="eyebrow mb-8">
-          <span className="text-secondary-300">(07)</span>
-          <span className="h-px w-10 bg-white/25" aria-hidden="true" />
-          <span>Contact</span>
-        </Reveal>
+        <SectionHeader
+          eyebrow="Contact"
+          title="Let's build"
+          highlight="something great"
+          description="Tell me what you're working on. I reply to every inquiry myself, usually within 24 hours."
+        />
 
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
-          <SplitText
-            as="h2"
-            text={"Let's build\nsomething *great.*"}
-            className="font-display font-bold text-white text-[clamp(3rem,9.5vw,8.75rem)] leading-[0.9] tracking-[-0.05em]"
-          />
-          <Reveal delay={0.3} className="shrink-0">
-            <Magnetic strength={0.45}>
-              <a
-                href={CHANNELS[0].href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative grid place-items-center w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-secondary-300 text-ink-950 font-display font-semibold text-lg text-center leading-tight transition-transform duration-500 hover:scale-105"
-              >
-                <span>
-                  Get in
-                  <br />
-                  touch
-                </span>
-                <ArrowUpRight
-                  className="absolute top-9 right-9 sm:top-11 sm:right-11 w-6 h-6 transition-transform duration-500 group-hover:rotate-45"
-                  aria-hidden="true"
-                />
-              </a>
-            </Magnetic>
-          </Reveal>
-        </div>
-
-        <LineReveal className="mt-16" />
-
-        <div className="mt-16 grid lg:grid-cols-12 gap-14 lg:gap-16">
-          {/* =========== CHANNELS =========== */}
-          <div className="lg:col-span-5">
-            <Reveal>
-              <p className="text-lg text-white/65 leading-relaxed max-w-[42ch]">
-                Tell me what you&apos;re working on. I reply to every inquiry myself, usually within 24 hours.
-              </p>
-            </Reveal>
-
-            <ul className="mt-10 border-t border-white/10">
-              {CHANNELS.map((c, i) => (
-                <Reveal as="li" key={c.label} delay={i * 0.05} y={16} className="border-b border-white/10">
+        <div className="grid gap-5 lg:grid-cols-5">
+          {/* channels */}
+          <Reveal className="card p-6 sm:p-7 lg:col-span-2 flex flex-col">
+            <h3 className="text-sm font-semibold text-muted">Reach me directly</h3>
+            <ul className="mt-4 space-y-1">
+              {CHANNELS.map((c) => (
+                <li key={c.label}>
                   <a
                     href={c.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-4 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-300 rounded-lg"
+                    className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5 hover:bg-subtle transition-colors"
                   >
-                    <span className="w-11 h-11 rounded-xl bg-white flex items-center justify-center shrink-0">
-                      <BrandLogo name={c.logo} size={22} square />
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white ring-1 ring-line">
+                      <BrandLogo name={c.logo} size={20} square />
                     </span>
-                    <span className="min-w-0 flex-1 transition-transform duration-500 group-hover:translate-x-2">
-                      <span className="block text-xs uppercase tracking-[0.2em] text-white/55">{c.label}</span>
-                      <span className="block font-semibold text-white truncate group-hover:text-secondary-300 transition-colors">
-                        {c.value}
-                      </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs text-muted">{c.label}</span>
+                      <span className="block truncate text-sm font-medium text-fg">{c.value}</span>
                     </span>
-                    <ArrowUpRight
-                      className="w-5 h-5 text-white/55 group-hover:text-secondary-300 group-hover:rotate-45 transition-all duration-500 shrink-0"
-                      aria-hidden="true"
-                    />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted group-hover:text-fg" aria-hidden="true" />
                   </a>
-                </Reveal>
+                </li>
               ))}
             </ul>
-
-            <ul className="mt-10 space-y-5">
-              <WhyPoint
-                icon={<Clock className="w-4 h-4" />}
-                title="Reply within 24 hours"
-                desc="Every inquiry gets a personal answer, not an auto-responder."
-              />
-              <WhyPoint
-                icon={<Zap className="w-4 h-4" />}
-                title="Working software, not slides"
-                desc="5+ deployed ML apps you can open today."
-              />
-              <WhyPoint
-                icon={<Shield className="w-4 h-4" />}
-                title="Clear estimate first"
-                desc="You see scope and price before any work starts."
-              />
+            <ul className="mt-6 space-y-4 border-t border-line pt-6">
+              <WhyPoint icon={<Clock className="h-4 w-4" />} title="Reply within 24 hours" desc="Every inquiry gets a personal answer, not an auto-responder." />
+              <WhyPoint icon={<Zap className="h-4 w-4" />} title="Working software, not slides" desc="Deployed apps you can open today." />
+              <WhyPoint icon={<Shield className="h-4 w-4" />} title="Clear estimate first" desc="You see scope and price before any work starts." />
             </ul>
-
-            <p className="mt-10 flex items-center gap-2 text-sm text-white/55">
-              <MapPin className="w-4 h-4" aria-hidden="true" />
+            <p className="mt-auto pt-6 flex items-center gap-2 text-sm text-muted">
+              <MapPin className="h-4 w-4" aria-hidden="true" />
               {SITE_CONFIG.location}, working with clients remotely
             </p>
-          </div>
+          </Reveal>
 
-          {/* =========== INQUIRY FORM =========== */}
-          <Reveal delay={0.15} className="lg:col-span-7">
-            <div className="card-dark p-6 sm:p-10 backdrop-blur-sm">
-              {sent ? (
-                <SuccessState onReset={() => setSent(false)} />
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+          {/* form */}
+          <Reveal delay={0.08} className="card p-6 sm:p-8 lg:col-span-3">
+            {sent ? (
+              <SuccessState onReset={() => setSent(false)} />
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                   <div className="mb-2">
-                    <h3 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-white mb-1">
+                    <h3 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-fg mb-1">
                       Project inquiry
                     </h3>
-                    <p className="text-sm text-white/50">
+                    <p className="text-sm text-muted">
                       Fill this in and it opens WhatsApp with your brief ready to send.
                     </p>
                   </div>
@@ -358,7 +299,7 @@ export default function Contact() {
                     </Field>
                   </div>
 
-                  <div className="pt-1 border-t border-white/10" />
+                  <div className="pt-1 border-t border-line" />
 
                   <Field id="f-service" label="What service do you need?" required icon={<Briefcase className="w-4 h-4" />}>
                     <select
@@ -457,7 +398,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={sending}
-                    className={cn("btn-light w-full !py-4 text-base", sending && "opacity-70 pointer-events-none")}
+                    className={cn("btn-brand w-full !py-3.5 text-base", sending && "opacity-70 pointer-events-none")}
                   >
                     {sending ? (
                       <>
@@ -472,12 +413,11 @@ export default function Contact() {
                     )}
                   </button>
 
-                  <p className="text-xs text-white/55 text-center">
+                  <p className="text-xs text-muted text-center">
                     Hit Send in WhatsApp to deliver it. Nothing is stored on this site.
                   </p>
                 </form>
-              )}
-            </div>
+            )}
           </Reveal>
         </div>
       </div>
@@ -491,13 +431,11 @@ export default function Contact() {
 function WhyPoint({ icon, title, desc }: { icon: React.ReactNode; title: string; desc: string }) {
   return (
     <li className="flex items-start gap-3">
-      <div className="w-9 h-9 rounded-xl border border-white/10 bg-white/[0.04] text-secondary-300 flex items-center justify-center shrink-0 mt-0.5">
-        {icon}
-      </div>
-      <div>
-        <p className="font-semibold text-sm text-white">{title}</p>
-        <p className="text-sm text-white/50 leading-relaxed">{desc}</p>
-      </div>
+      <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-subtle text-brand">{icon}</span>
+      <span>
+        <span className="block text-sm font-medium text-fg">{title}</span>
+        <span className="block text-sm text-muted">{desc}</span>
+      </span>
     </li>
   );
 }
@@ -519,13 +457,13 @@ function Field({
 }) {
   return (
     <div>
-      <div className="flex items-center justify-between mb-2">
-        <label htmlFor={id} className="flex items-center gap-1.5 text-xs font-semibold text-white/70">
-          {icon && <span className="text-secondary-300">{icon}</span>}
+      <div className="mb-1.5 flex items-center justify-between">
+        <label htmlFor={id} className="flex items-center gap-1.5 text-sm font-medium text-fg">
+          {icon && <span className="text-muted">{icon}</span>}
           {label}
-          {required && <span className="text-secondary-300">*</span>}
+          {required && <span className="text-brand">*</span>}
         </label>
-        {hint && <span className="text-[11px] text-white/55">{hint}</span>}
+        {hint && <span className="text-xs text-muted">{hint}</span>}
       </div>
       {children}
     </div>
@@ -534,21 +472,21 @@ function Field({
 
 function SuccessState({ onReset }: { onReset: () => void }) {
   return (
-    <div className="text-center py-10">
+    <div className="py-10 text-center">
       <motion.div
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
-        className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-400/15 text-emerald-300 mb-5"
+        className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-full bg-emerald-500/10 text-emerald-500"
       >
-        <CheckCircle2 className="w-12 h-12" aria-hidden="true" />
+        <CheckCircle2 className="h-9 w-9" aria-hidden="true" />
       </motion.div>
-      <h3 className="text-2xl font-display font-bold text-white mb-2">Almost there! 🎉</h3>
-      <p className="text-white/55 max-w-sm mx-auto mb-6">
-        WhatsApp opened with your full inquiry pre-filled. Just click <strong className="text-white">Send</strong>{" "}
-        there — Qamar will get back to you within 24 hours.
+      <h3 className="text-2xl font-semibold text-fg">Almost there!</h3>
+      <p className="mx-auto mt-2 mb-6 max-w-sm text-muted">
+        WhatsApp opened with your inquiry filled in. Press <strong className="text-fg">Send</strong> there and Qamar
+        will reply within 24 hours.
       </p>
-      <button type="button" onClick={onReset} className="btn-secondary text-sm">
+      <button type="button" onClick={onReset} className="btn-secondary">
         Send another inquiry
       </button>
     </div>

@@ -24,7 +24,7 @@ const ICONS = {
 
 export default function ResumePage() {
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} theme-light`}>
       {/* ---------- toolbar (screen only) ---------- */}
       <div className={styles.toolbar}>
         <div className={styles.toolbarInner}>

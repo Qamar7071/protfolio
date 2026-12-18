@@ -1,38 +1,32 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
-import MarqueeBand from "@/components/sections/MarqueeBand";
+import LogoCloud from "@/components/sections/LogoCloud";
 import About from "@/components/sections/About";
-import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
+import Skills from "@/components/sections/Skills";
+import Experience from "@/components/sections/Experience";
 import Certifications from "@/components/sections/Certifications";
 import Services from "@/components/sections/Services";
-import Experience from "@/components/sections/Experience";
+import FAQ from "@/components/sections/FAQ";
 import Contact from "@/components/sections/Contact";
-import IntroProvider from "@/components/ui/IntroProvider";
-import SmoothScroll from "@/components/fx/SmoothScroll";
-import Cursor from "@/components/fx/Cursor";
-import ScrollProgress from "@/components/fx/ScrollProgress";
+import MotionProvider from "@/components/ui/MotionProvider";
 
 export default function HomePage() {
   return (
-    <IntroProvider>
-      <SmoothScroll />
-      <Cursor />
-      <ScrollProgress />
-      <div className="grain" aria-hidden="true" />
-
+    <MotionProvider>
       <Navbar />
       <Hero />
-      <MarqueeBand />
+      <LogoCloud />
       <About />
-      <Skills />
       <Projects />
+      <Skills />
+      <Experience />
       <Certifications />
       <Services />
-      <Experience />
+      <FAQ />
       <Contact />
       <Footer />
-    </IntroProvider>
+    </MotionProvider>
   );
 }
