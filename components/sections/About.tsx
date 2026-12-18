@@ -16,6 +16,7 @@ import {
 import { ABOUT, CERTIFICATES, EDUCATION, SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/fx/Reveal";
+import Tilt3D from "@/components/fx/Tilt3D";
 
 const VERIFIED = CERTIFICATES.filter((c) => c.verifyUrl !== "#").length;
 
@@ -114,12 +115,14 @@ export default function About() {
         </h3>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f, i) => (
-            <Reveal as="li" key={f.title} delay={(i % 3) * 0.06} className="card card-hover p-6">
+            <Reveal as="li" key={f.title} delay={(i % 3) * 0.06}>
+              <Tilt3D className="card p-6">
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-brand/15 to-brand-2/15 text-brand ring-1 ring-brand/20">
                 <f.icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <h4 className="mt-5 text-lg font-semibold text-fg">{f.title}</h4>
               <p className="mt-2 text-sm leading-relaxed text-muted">{f.desc}</p>
+              </Tilt3D>
             </Reveal>
           ))}
         </ul>

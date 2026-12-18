@@ -4,6 +4,8 @@ import { ArrowRight, Download, Sparkles } from "lucide-react";
 
 import { CERTIFICATES, EDUCATION, PROJECTS, SITE_CONFIG } from "@/lib/constants";
 import Counter from "@/components/fx/Counter";
+import HeroSceneLazy from "@/components/fx/HeroSceneLazy";
+import ScrollTilt from "@/components/fx/ScrollTilt";
 
 const LIVE = PROJECTS.filter((p) => p.liveUrl && (p.liveUrl as string) !== "#").length;
 const VERIFIED = CERTIFICATES.filter((c) => c.verifyUrl !== "#").length;
@@ -25,6 +27,8 @@ export default function Hero() {
       {/* background: soft grid + brand glow */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-grid mask-fade" />
+        {/* real 3D: a turning neural globe behind the headline */}
+        <HeroSceneLazy className="absolute left-1/2 top-[-4rem] h-[44rem] w-[min(72rem,150vw)] -translate-x-1/2 [mask-image:radial-gradient(ellipse_55%_55%_at_50%_45%,#000_35%,transparent_75%)] opacity-90" />
         <div className="absolute left-1/2 top-[-12rem] h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-brand/25 via-brand-2/20 to-brand/10 blur-3xl opacity-70 dark:opacity-40" />
       </div>
 
@@ -89,6 +93,7 @@ export default function Hero() {
             aria-hidden="true"
             className="absolute -inset-x-6 -bottom-10 top-10 -z-10 rounded-[2.5rem] bg-gradient-to-r from-brand/30 to-brand-2/30 blur-3xl opacity-50 dark:opacity-30"
           />
+          <ScrollTilt>
           <div className="card overflow-hidden p-1.5 sm:p-2 shadow-[0_30px_80px_-30px_rgba(16,24,40,0.45)]">
             <div className="flex items-center gap-2 px-3 py-2.5">
               <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
@@ -110,6 +115,7 @@ export default function Hero() {
               />
             </div>
           </div>
+          </ScrollTilt>
 
           {/* floating facts */}
           <div className="card absolute -left-4 lg:-left-12 top-1/3 hidden md:block p-4 text-left w-56 shadow-xl">
