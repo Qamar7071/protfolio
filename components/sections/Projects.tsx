@@ -2,20 +2,17 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import {
   AlertTriangle,
   ArrowUpRight,
   BarChart3,
-  ChevronDown,
   Code2,
   Database,
-  ExternalLink,
   FileText,
   Github,
   Microscope,
   Rocket,
-  Star,
   X,
 } from "lucide-react";
 
@@ -23,7 +20,7 @@ import { PROJECTS, PROJECT_CATEGORIES, SOCIAL_LINKS } from "@/lib/constants";
 import { lockScroll, unlockScroll } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
 import SectionHeader from "@/components/ui/SectionHeader";
-import Tilt3D from "@/components/fx/Tilt3D";
+import Showcase, { SHOWCASE } from "@/components/sections/Showcase";
 
 type Project = (typeof PROJECTS)[number];
 type Category = (typeof PROJECT_CATEGORIES)[number];
@@ -34,25 +31,24 @@ const contain = (p: Project) => "imageFit" in p && p.imageFit === "contain";
 const field = <K extends string>(p: Project, k: K) =>
   (k in p ? (p as unknown as Record<K, unknown>)[k] : undefined) as string | readonly string[] | undefined;
 
-const FIRST = 6;
+const SHOWN = new Set(SHOWCASE.map((s) => s.id));
+const ARCHIVE = PROJECTS.filter((p) => !SHOWN.has(p.id));
 
 /* -------------------------------------------------------------------------- */
-/*  PROJECTS — filter tabs, card grid, "show all", details dialog             */
+/*  PROJECTS — featured case studies, then the project index, details dialog */
 /* -------------------------------------------------------------------------- */
 export default function Projects() {
   const [category, setCategory] = useState<Category>("All");
-  const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState<Project | null>(null);
   const close = useCallback(() => setSelected(null), []);
 
   const counts = useMemo(() => {
-    const c: Record<string, number> = { All: PROJECTS.length };
-    PROJECTS.forEach((p) => (c[p.category] = (c[p.category] ?? 0) + 1));
+    const c: Record<string, number> = { All: ARCHIVE.length };
+    ARCHIVE.forEach((p) => (c[p.category] = (c[p.category] ?? 0) + 1));
     return c;
   }, []);
 
-  const list = category === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === category);
-  const visible = showAll ? list : list.slice(0, FIRST);
+  const list = category === "All" ? ARCHIVE : ARCHIVE.filter((p) => p.category === category);
 
   return (
     <section id="projects" className="section bg-subtle/60 border-y border-line">
@@ -64,13 +60,24 @@ export default function Projects() {
           description="Deployed AI and ML apps, agents and websites. Open any project for its dataset, method and results, with code linked where it's public."
         />
 
+        <Showcase onOpen={setSelected} />
+
+        <div className="mt-20 sm:mt-28 mb-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow">The index</p>
+            <h3 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-fg">
+              {ARCHIVE.length} more things I&apos;ve <span className="text-gradient">shipped</span>
+            </h3>
+            <p className="mt-2 text-muted">ML models, assistants and websites, all deployed.</p>
+          </div>
+
         {/* filter */}
         <div
           role="tablist"
           aria-label="Project categories"
-          className="-mx-5 px-5 mb-10 flex gap-2 overflow-x-auto no-scrollbar sm:mx-0 sm:px-0 sm:flex-wrap sm:justify-center"
+          className="-mx-5 px-5 flex gap-2 overflow-x-auto no-scrollbar sm:mx-0 sm:px-0 sm:flex-wrap md:justify-end"
         >
-          {PROJECT_CATEGORIES.map((c) => {
+          {PROJECT_CATEGORIES.filter((c) => (counts[c] ?? 0) > 0).map((c) => {
             const on = c === category;
             return (
               <button
@@ -80,7 +87,6 @@ export default function Projects() {
                 aria-selected={on}
                 onClick={() => {
                   setCategory(c);
-                  setShowAll(false);
                 }}
                 className={cn(
                   "shrink-0 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors",
@@ -93,33 +99,11 @@ export default function Projects() {
             );
           })}
         </div>
+        </div>
 
-        <motion.ul layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence initial={false} mode="popLayout">
-            {visible.map((p) => (
-              <motion.li
-                key={p.id}
-                layout
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <Tilt3D>
-                  <ProjectCard project={p} onOpen={() => setSelected(p)} />
-                </Tilt3D>
-              </motion.li>
-            ))}
-          </AnimatePresence>
-        </motion.ul>
+        <ProjectIndex list={list} onOpen={setSelected} />
 
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-          {list.length > FIRST && (
-            <button type="button" onClick={() => setShowAll((s) => !s)} className="btn-secondary">
-              {showAll ? "Show fewer" : `Show all ${list.length} projects`}
-              <ChevronDown className={cn("h-4 w-4 transition-transform", showAll && "rotate-180")} aria-hidden="true" />
-            </button>
-          )}
+        <div className="mt-10 flex justify-center">
           <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="btn-ghost">
             <Github className="h-4 w-4" aria-hidden="true" />
             Everything on GitHub
@@ -133,71 +117,122 @@ export default function Projects() {
 }
 
 /* -------------------------------------------------------------------------- */
-function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
-  return (
-    <article className="group card card-hover h-full overflow-hidden flex flex-col">
-      <button
-        type="button"
-        onClick={onOpen}
-        aria-label={`${project.featured ? "Featured: " : ""}Open details for ${project.title}`}
-        className="relative block aspect-project overflow-hidden bg-subtle border-b border-line"
-      >
-        <ProjectImage
-          project={project}
-          className="transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]"
-        />
-        {project.featured && (
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-surface/90 px-2.5 py-1 text-xs font-semibold text-fg backdrop-blur ring-1 ring-line">
-            <Star className="h-3 w-3 fill-amber-400 text-amber-400" aria-hidden="true" />
-            Featured
-          </span>
-        )}
-      </button>
+/*  Index list: an editorial table of projects. On a mouse, a preview of the  */
+/*  hovered project follows the cursor; on touch, each row has a thumbnail.   */
+/* -------------------------------------------------------------------------- */
+function ProjectIndex({ list, onOpen }: { list: readonly Project[]; onOpen: (p: Project) => void }) {
+  const [hover, setHover] = useState<Project | null>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 260, damping: 28, mass: 0.6 });
+  const sy = useSpring(y, { stiffness: 260, damping: 28, mass: 0.6 });
 
-      <div className="flex flex-1 flex-col p-5">
-        <p className="text-xs font-semibold text-brand">{project.category}</p>
-        <h3 className="mt-1.5 text-lg font-semibold leading-snug text-fg">{project.title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted line-clamp-3">{project.description}</p>
-        <ul className="mt-4 mb-5 flex flex-wrap gap-1.5">
-          {project.tech.slice(0, 4).map((t) => (
-            <li key={t} className="chip">
-              {t}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto -mx-5 -mb-2 flex items-center gap-1 border-t border-line px-5 pt-2">
-          <button type="button" onClick={onOpen} className="btn-ghost !px-3 !py-2 -ml-3">
-            Details
-          </button>
-          <span className="ml-auto flex items-center gap-1">
-            {isLive(project) && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-ghost !px-3 !py-2"
-                aria-label={`Open ${project.title} live`}
-              >
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                Live
-              </a>
-            )}
-            {hasCode(project) && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-ghost !px-3 !py-2"
-                aria-label={`Source code of ${project.title}`}
-              >
-                <Github className="h-4 w-4" aria-hidden="true" />
-                Code
-              </a>
-            )}
-          </span>
-        </div>
+  const onMove = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    x.set(e.clientX);
+    y.set(e.clientY);
+  };
+
+  return (
+    <div onPointerMove={onMove} onPointerLeave={() => setHover(null)} className="relative">
+      <div className="hidden md:grid grid-cols-[3rem_1fr_11rem_14rem_2rem] gap-4 border-b border-line px-4 pb-3 text-xs font-medium uppercase tracking-wider text-muted">
+        <span>No.</span>
+        <span>Project</span>
+        <span>Type</span>
+        <span>Built with</span>
+        <span />
       </div>
-    </article>
+      <motion.ul layout className="border-b border-line">
+        <AnimatePresence initial={false} mode="popLayout">
+          {list.map((p, i) => (
+            <motion.li
+              key={p.id}
+              layout
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, delay: i * 0.03, ease: [0.16, 1, 0.3, 1] }}
+              className="border-t border-line first:border-t-0"
+            >
+              <button
+                type="button"
+                onClick={() => onOpen(p)}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setHover(p)}
+                onFocus={() => setHover(null)}
+                aria-label={`${p.featured ? "Featured: " : ""}Open details for ${p.title}`}
+                className="group relative grid w-full grid-cols-[4.5rem_1fr_1.5rem] md:grid-cols-[3rem_1fr_11rem_14rem_2rem] items-center gap-4 overflow-hidden px-1 md:px-4 py-4 md:py-6 text-left"
+              >
+                {/* sweep fill on hover */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 origin-bottom scale-y-0 bg-fg/[0.04] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"
+                />
+                <span className="relative font-mono text-sm text-muted hidden md:block">{String(i + 1).padStart(2, "0")}</span>
+                <span className="relative md:hidden block aspect-[4/3] overflow-hidden rounded-lg border border-line bg-subtle">
+                  <ProjectImage project={p} />
+                </span>
+                <span className="relative min-w-0">
+                  <span className="block text-base sm:text-lg md:text-2xl font-semibold tracking-tight text-fg transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] md:group-hover:translate-x-2">
+                    {p.title.split(" — ")[0]}
+                  </span>
+                  <span className="mt-0.5 block truncate text-sm text-muted md:transition-transform md:duration-500 md:group-hover:translate-x-2">
+                    {p.title.split(" — ")[1] ? (
+                      <>
+                        {p.title.split(" — ")[1]}
+                        <span className="md:hidden"> · {p.category}</span>
+                      </>
+                    ) : (
+                      <span className="md:hidden">{p.category}</span>
+                    )}
+                  </span>
+                </span>
+                <span className="relative hidden md:block text-sm text-muted">{p.category}</span>
+                <span className="relative hidden md:block truncate text-sm text-muted">{p.tech.slice(0, 3).join(" · ")}</span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="relative h-5 w-5 text-muted transition-all duration-500 group-hover:rotate-45 group-hover:text-fg"
+                />
+              </button>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </motion.ul>
+
+      {/* cursor-following preview (mouse only) */}
+      <motion.div
+        aria-hidden="true"
+        style={{ x: sx, y: sy }}
+        className="pointer-events-none fixed left-0 top-0 z-40 hidden md:block"
+      >
+        <AnimatePresence>
+          {hover && (
+            <motion.div
+              key="preview"
+              initial={{ opacity: 0, scale: 0.6, rotate: -6 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              exit={{ opacity: 0, scale: 0.6, rotate: 6 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="translate-x-8 -translate-y-1/2"
+            >
+              <div className="relative h-48 w-72 overflow-hidden rounded-2xl border border-line bg-subtle shadow-2xl">
+                <AnimatePresence initial={false}>
+                  <motion.div
+                    key={hover.id}
+                    initial={{ clipPath: "inset(100% 0 0 0)" }}
+                    animate={{ clipPath: "inset(0% 0 0 0)" }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute inset-0"
+                  >
+                    <ProjectImage project={hover} />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    </div>
   );
 }
 
