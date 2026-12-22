@@ -178,7 +178,7 @@ export const PROJECTS = [
       "A full trip-planning website with a tool-using AI travel agent (Raahi) that chats in English, Urdu or Roman Urdu, builds a budget and day-by-day plan, compares transport and stays, and updates the live trip dashboard as the conversation goes.",
     image: "/projects/travel-agency.webp",
     tech: ["Python", "Flask", "Claude API", "Tool use", "SQLAlchemy", "JavaScript"],
-    liveUrl: "https://my-travel-agent-ten.vercel.app/dashboard.html#assistant",
+    liveUrl: "https://my-travel-agent-ten.vercel.app/dashboard.html#home",
     githubUrl: "https://github.com/Qamar7071/my_Travel_agent",
     methodology:
       "A Flask backend runs a Claude agent loop with nine tools (user profile, destination info, stays, transport comparison, budget, trip plan, custom itinerary, save trip and live web search) and streams replies to the chat. Accounts use hashed passwords; trips, conversations and token usage are stored with SQLAlchemy (SQLite or MySQL). The same budget engine runs in the browser and in Python.",
