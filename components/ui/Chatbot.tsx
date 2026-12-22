@@ -43,7 +43,7 @@ type Topic =
   | "skills" | "projects" | "experience" | "hire" | "contact"
   | "ai" | "fullstack" | "location" | "pricing" | "resume"
   | "education" | "tools" | "about" | "certifications"
-  | "diabetes" | "uswa" | "gpa" | "loan" | "cnn" | "cropdoc" | "rizvi" | "exploregb" | "travelagency"
+  | "diabetes" | "uswa" | "gpa" | "loan" | "cropdoc" | "rizvi" | "exploregb" | "travelagency"
   | "fiverr" | "internship" | "availability"
   | null;
 
@@ -126,7 +126,7 @@ function getBotResponse(
   // AI / ML deep
   if (/\bai\b|\bml\b|machine\s?learning|deep\s?learning|pytorch|tensorflow|keras|neural|nlp|computer\s?vision|scikit/.test(q)) {
     return {
-      text: `AI/ML is Qamar's core focus! 🧠\n\n**Frameworks:** TensorFlow, Keras, scikit-learn\n**Models he's used:** Random Forest, Logistic Regression, Gradient Boosting, Linear Regression, CNN\n**Data tools:** Pandas, NumPy\n**IBM Certified** in Deep Learning & Neural Networks (2026)\n\nHe's shipped 5 production ML apps — from clinical diabetes screening (ensemble models) to a CNN cat/dog classifier. Ask me about any specific project!`,
+      text: `AI/ML is Qamar's core focus! 🧠\n\n**Frameworks:** TensorFlow, Keras, scikit-learn\n**Models he's used:** Random Forest, Logistic Regression, Gradient Boosting, Linear Regression, CNN\n**Data tools:** Pandas, NumPy\n**IBM Certified** in Deep Learning & Neural Networks (2026)\n\nHe's shipped 5 production ML apps — from clinical diabetes screening (ensemble models) to a live plant-disease scanner (CropDoc GB). Ask me about any specific project!`,
       topic: "ai",
     };
   }
@@ -172,7 +172,7 @@ function getBotResponse(
       topic: "exploregb",
     };
   }
-  if (/crop\s?doc|plant|leaf|crop disease|farmer|agricultur/.test(q)) {
+  if (/crop\s?doc|plant|leaf|crop disease|farmer|agricultur|image\s?class|\bcnn\b|convolution|computer\s?vision/.test(q)) {
     return {
       text: `**CropDoc GB — AI Plant Disease Scanner** 🌿\n\nPoint a phone or laptop camera at a leaf and it names the likely disease live, or upload a photo for a report in **English and Urdu**. It shows where the model looked (Grad-CAM) and says "not sure, ask an expert" instead of guessing.\n\n• **68.1%** accuracy on real-world photos, up from 23.4% when trained on lab photos only\n• **97.3%** on lab test photos\n• MobileNetV3 + ONNX Runtime, FastAPI and React\n\nTry it at cropdoc-gb.vercel.app`,
       topic: "cropdoc",
@@ -206,12 +206,6 @@ function getBotResponse(
     return {
       text: `**LoanCheck — AL Habib** 🏦\n\nAn AI-powered loan eligibility portal styled after Bank AL Habib. Uses **Logistic Regression** trained on 2,000+ records for instant approval assessments.\n\n• **84% accuracy**, 0.93 ROC-AUC\n• Considers income, loan terms, education, credit history, property area\n• Follows State Bank of Pakistan guidelines\n\n🔗 Live: loan-predictor-sigma.vercel.app`,
       topic: "loan",
-    };
-  }
-  if (/\bcats?\b|\bdogs?\b|image\s?class|\bcnn\b|convolution|computer\s?vision/.test(q)) {
-    return {
-      text: `**Image Classification (Cat vs Dog)** 🐱🐶\n\nA **Convolutional Neural Network** that classifies images as cats or dogs. Built with TensorFlow/Keras and OpenCV.\n\nCovers: image preprocessing, augmentation, CNN architecture, training and evaluation. It's a learning project and the code isn't published yet.`,
-      topic: "cnn",
     };
   }
 

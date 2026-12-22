@@ -412,26 +412,6 @@ export const PROJECTS = [
     disclaimer: "Work in progress (Oct 2026 – present); no public demo yet.",
     featured: false,
   },
-  {
-    id: "image-classifier-cnn",
-    title: "Image Classification (Cat vs Dog)",
-    category: "AI / ML",
-    description:
-      "A convolutional neural network that classifies images as cats or dogs, covering preprocessing, augmentation, CNN architecture, training and evaluation with TensorFlow/Keras and OpenCV.",
-    image: "/projects/cnn.webp",
-    tech: ["Python", "TensorFlow", "Keras", "OpenCV", "CNN"],
-    liveUrl: "#",
-    githubUrl: "#",
-    dataset: "Kaggle Dogs vs Cats dataset: labelled images for binary classification.",
-    methodology:
-      "Three convolutional blocks (Conv2D + MaxPooling) followed by dense layers with dropout. Images resized to 150×150, normalised and augmented with rotation and flips; trained with Adam and binary cross-entropy.",
-    evaluation: [
-      "Validation accuracy tracked per epoch",
-      "Loss curves monitored for overfitting",
-    ],
-    disclaimer: "Learning project; the code isn't published yet.",
-    featured: false,
-  },
 ] as const;
 
 export const PROJECT_CATEGORIES = [
